@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "MSCE Learn Mobile"
+description = "A mobile learning companion for MSCE Learn with a guided onboarding experience."
+version = "1.0.0"
+id = "artifacts/msce-learn-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 23148
+
+[services.development]
+run = "pnpm --filter @workspace/msce-learn-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/msce-learn-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/msce-learn-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "23148"
+BASE_PATH = "/"

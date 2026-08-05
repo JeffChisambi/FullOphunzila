@@ -1,0 +1,1 @@
+- [Standalone Expo artifact setup](expo-standalone-setup.md) — imported repos without workspace catalogs need Expo dependencies and config made self-contained.
