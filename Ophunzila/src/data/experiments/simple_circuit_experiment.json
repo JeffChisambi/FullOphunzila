@@ -1,0 +1,157 @@
+{
+  "id": "simple-circuit-lab",
+  "title": "Build a Simple Circuit",
+  "subject": "Physics",
+  "difficulty": "beginner",
+  "globalVariables": {
+    "lit_component": "bulb"
+  },
+  "assets": [
+    {
+      "id": "cell_card",
+      "type": "interactive",
+      "url": "",
+      "width": 140,
+      "height": 76,
+      "initialTransform": { "x": 80, "y": 150, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#fee2e2", "stroke": "#dc2626", "cornerRadius": 18 }
+    },
+    {
+      "id": "wire_card",
+      "type": "interactive",
+      "url": "",
+      "width": 140,
+      "height": 76,
+      "initialTransform": { "x": 80, "y": 250, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#e0f2fe", "stroke": "#0284c7", "cornerRadius": 18 }
+    },
+    {
+      "id": "bulb_card",
+      "type": "interactive",
+      "url": "",
+      "width": 140,
+      "height": 76,
+      "initialTransform": { "x": 80, "y": 350, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#fef3c7", "stroke": "#d97706", "cornerRadius": 18 }
+    },
+    {
+      "id": "circuit_panel",
+      "type": "interactive",
+      "url": "",
+      "width": 320,
+      "height": 250,
+      "initialTransform": { "x": 290, "y": 130, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#f8fafc", "stroke": "#334155", "cornerRadius": 26 }
+    },
+    {
+      "id": "instruction_text",
+      "type": "text",
+      "url": "",
+      "width": 260,
+      "height": 120,
+      "initialText": "Click the cell, the wire, and then the bulb to complete the circuit.",
+      "initialTransform": { "x": 320, "y": 170, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#0f172a", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "status_text",
+      "type": "text",
+      "url": "",
+      "width": 240,
+      "height": 60,
+      "initialText": "Circuit status: open",
+      "initialTransform": { "x": 340, "y": 320, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#1d4ed8", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "circuit_input",
+      "type": "multiple_choice",
+      "label": "What happens when a circuit is complete?",
+      "choices": [
+        { "id": "flows", "label": "Current flows and the bulb lights" },
+        { "id": "breaks", "label": "The cell stops producing energy" },
+        { "id": "melts", "label": "The wire must melt immediately" }
+      ],
+      "validation": { "requiredValue": "flows" },
+      "feedback": { "hint": "A complete circuit gives current a closed path.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Collect the components",
+      "description": "Identify the three parts needed for the circuit.",
+      "instruction": "Click the cell first, then the wire.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Complete the circuit",
+      "description": "Add the bulb to close the path.",
+      "instruction": "Click the bulb to complete the circuit.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_3",
+      "title": "Explain the result",
+      "description": "Use the observation to answer the question.",
+      "instruction": "Choose what happens in a complete circuit.",
+      "expectedInteraction": { "type": "input", "correctValue": "flows" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Cell selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "cell_card" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "instruction_text", "text": "Good. Now add the wire so the current has a path." } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Wire selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "wire_card" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "instruction_text", "text": "Almost done. Add the bulb to complete the circuit." } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Bulb selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "bulb_card" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "status_text", "text": "Circuit status: closed, bulb lights" } },
+        { "type": "update_text", "payload": { "targetId": "instruction_text", "text": "The circuit is complete. Answer the checkpoint." } },
+        { "type": "show_input", "payload": { "inputId": "circuit_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    },
+    {
+      "id": "rule_4",
+      "name": "Circuit conclusion",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "circuit_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "circuit_input", "expectedValue": "flows" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "status_text", "text": "Correct: current flows in a closed circuit." } },
+        { "type": "complete_step", "payload": { "stepId": "step_3" } }
+      ]
+    }
+  ]
+}

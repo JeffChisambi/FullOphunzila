@@ -1,0 +1,317 @@
+You are building a **production-ready Admin Dashboard** for an online learning platform focused on structured education (MSCE preparation).
+
+The frontend must be built using:
+
+## 🧱 TECH STACK
+
+* React (with TypeScript)
+* Tailwind CSS (clean SaaS-style UI)
+* React Router
+* Axios (for API calls)
+* State Management: Context API or Redux Toolkit
+* Backend: Node.js + Express + PostgreSQL (already implemented)
+* Authentication: JWT (admin-only access)
+
+---
+
+## 🎯 OBJECTIVE
+
+Create a **fully functional Admin Dashboard UI** that allows administrators to:
+
+1. Manage structured learning content (Levels → Subjects → Lessons)
+2. Create quizzes and questions
+3. Monitor students
+4. Track payments
+5. Send notifications
+
+The UI must be clean, modular, and scalable.
+
+---
+
+## 🧭 LAYOUT STRUCTURE
+
+### 1. Global Layout
+
+* **Sidebar (fixed)**
+
+  * Logo (top)
+  * Navigation:
+
+    * Dashboard
+    * Levels
+    * Subjects
+    * Lessons
+    * Quizzes
+    * Students
+    * Payments
+    * Notifications
+
+* **Top Navbar**
+
+  * Admin name
+  * Logout button
+
+* **Main Content Area**
+
+  * Dynamic page rendering via routes
+
+---
+
+## 📊 2. DASHBOARD PAGE
+
+### UI Features:
+
+* Summary Cards:
+
+  * Total Students
+  * Total Subjects
+  * Total Lessons
+  * Active Enrollments
+
+### API:
+
+* `GET /admin/stats`
+
+### Extra:
+
+* Quick action buttons:
+
+  * “Create Subject”
+  * “Add Lesson”
+
+---
+
+## 🧱 3. LEVELS MANAGEMENT
+
+### UI:
+
+* Table listing all levels (Form 1–4)
+* Create Level Modal
+* Edit/Delete buttons
+
+### API:
+
+* `GET /levels`
+* `POST /levels`
+* `PUT /levels/:id`
+* `DELETE /levels/:id`
+
+---
+
+## 📚 4. SUBJECTS MANAGEMENT
+
+### UI:
+
+* Table or card grid of subjects
+* Filters:
+
+  * By Level
+  * By Track (Sciences / Humanities)
+
+### Features:
+
+* Create Subject Modal:
+
+  * Name
+  * Level
+  * Track
+* Edit / Delete
+* Publish toggle
+
+### API:
+
+* `GET /courses`
+* `POST /courses`
+* `PUT /courses/:id`
+* `DELETE /courses/:id`
+
+---
+
+## 📘 5. LESSONS MANAGEMENT
+
+### UI:
+
+* Select Subject → show lessons
+* List with:
+
+  * Title
+  * Order
+  * Actions
+
+### Features:
+
+* Create Lesson Modal:
+
+  * Title
+  * Subject
+  * Order
+
+* Lesson Content Editor:
+
+  * YouTube Video URL
+  * Reading Content (rich text)
+  * Audio upload (optional)
+
+### API:
+
+* `GET /lessons?courseId=`
+* `POST /lessons`
+* `PUT /lessons/:id`
+* `DELETE /lessons/:id`
+
+---
+
+## 📝 6. QUIZ MANAGEMENT
+
+### UI:
+
+* Select Lesson → Manage Quiz
+* Add Questions
+
+### Question Format:
+
+* Multiple Choice (MCQ)
+* 4 options
+* Select correct answer
+
+### Features:
+
+* Set passing score (default: 80%)
+
+### API:
+
+* `POST /quizzes`
+* `POST /questions`
+* `GET /quizzes/:lessonId`
+
+---
+
+## 👥 7. STUDENTS MANAGEMENT
+
+### UI:
+
+* Table:
+
+  * Name
+  * Email
+  * Level
+  * Plan (Free/Paid)
+
+### Features:
+
+* View Student Details:
+
+  * Enrolled subjects
+  * Current progress
+
+### API:
+
+* `GET /users?role=student`
+* `GET /users/:id`
+
+---
+
+## 💳 8. PAYMENTS MANAGEMENT
+
+### UI:
+
+* Table:
+
+  * Student
+  * Amount
+  * Status
+  * Date
+
+### Features:
+
+* Filter by status
+* Manual verification button (optional)
+
+### API:
+
+* `GET /payments`
+* `PUT /payments/:id/verify`
+
+---
+
+## 📢 9. NOTIFICATIONS
+
+### UI:
+
+* Form:
+
+  * Title
+  * Message
+  * Target (All users)
+
+### API:
+
+* `POST /notifications`
+* `GET /notifications`
+
+---
+
+## ⚙️ 10. AUTHORIZATION
+
+* Only allow access if:
+
+  * User is authenticated
+  * Role = admin
+
+* Redirect unauthorized users
+
+---
+
+## 🎨 DESIGN REQUIREMENTS
+
+* Modern SaaS UI (clean, minimal)
+* Responsive (mobile + desktop)
+* Consistent spacing, typography
+* Use reusable components:
+
+  * Tables
+  * Modals
+  * Forms
+  * Cards
+
+---
+
+## ⚠️ UX RULES
+
+* Show loading states on API calls
+* Show success/error toasts
+* Prevent invalid form submission
+* Confirm before delete actions
+
+---
+
+## 🧩 CODE STRUCTURE
+
+Organize code into:
+
+* `/components`
+* `/pages`
+* `/services/api.ts`
+* `/context` or `/store`
+* `/hooks`
+
+---
+
+## 🚀 OUTPUT REQUIREMENTS
+
+* Fully functional React Admin Dashboard
+* All pages connected to backend APIs
+* Modular, clean, production-ready code
+* No dummy data — use real API responses
+
+---
+
+## 🎯 FINAL GOAL
+
+Build a system where an admin can:
+
+* Create and manage all learning content
+* Control student access
+* Monitor platform activity
+
+This dashboard must be scalable for future features like analytics and AI tools.

@@ -1,0 +1,80 @@
+2. Header Section
+UI Features:
+•	Title: “AI Tutor” 
+•	Small subtitle: 
+o	“Ask anything about your studies” 
+•	Optional dropdown: 
+o	Select subject (Math, Biology, English) 
+________________________________________
+💬 3. Chat Interface (Core Feature)
+Message Bubbles:
+•	User messages: right-aligned 
+•	AI responses: left-aligned 
+•	Clear distinction (color + spacing) 
+________________________________________
+AI Response Features:
+•	Well-formatted text (short paragraphs) 
+•	Bullet points for clarity 
+•	Simple language (important for your users) 
+________________________________________
+Scroll Behavior:
+•	Auto-scroll to latest message 
+•	Smooth scrolling 
+________________________________________
+Empty State (Very Important):
+When no messages yet:
+Show:
+•	Friendly message:
+“Hi! I’m your AI tutor. What would you like to learn today?”
+•	Suggested prompts: 
+o	“Explain algebra in simple terms” 
+o	“Help me understand photosynthesis” 
+o	“Explain in Chichewa” 
+👉 This removes fear for beginners
+________________________________________
+✍️ 4. Input Area (Bottom Section)
+UI Features:
+•	Text input field: 
+o	Placeholder: “Ask a question…” 
+•	Send button (icon or labeled “Ask”) 
+________________________________________
+•	Loading indicator (AI is typing…) 
+________________________________________
+UX Details:
+•	Input is always visible (sticky bottom) 
+•	Large enough for mobile typing 
+________________________________________
+⚡ 5. Quick Prompt Buttons (High Value, Low Effort)
+Place above input or in empty state:
+Buttons like:
+•	“Explain in Chichewa” 
+•	“Give examples” 
+•	“Summarize a topic” 
+•	“Help me revise” 
+👉 These:
+•	Guide users 
+•	Reduce thinking effort 
+•	Increase engagement 
+________________________________________
+🧠 6. Context / Subject Selection (Lightweight)
+UI Options:
+•	Dropdown at top: 
+o	“Select Subject” 
+	Math 
+	English 
+	Biology 
+👉 Helps AI give better answers without complexity
+________________________________________
+🕓 7. Basic Chat History (MVP Level)
+Keep it SIMPLE:
+•	Show current session only
+OR 
+•	Show last few conversations 
+UI:
+•	Optional sidebar (desktop) 
+•	Or ignore for v1 (totally fine) 
+________________________________________
+📶 8. Performance & Accessibility (Important for Your Users)
+UI Considerations:
+•	Lightweight design (fast loading) 
+•	Minimal animations 

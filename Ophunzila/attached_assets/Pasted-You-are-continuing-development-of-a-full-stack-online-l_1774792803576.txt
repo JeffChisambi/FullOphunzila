@@ -1,0 +1,211 @@
+You are continuing development of a full-stack online learning platform. The authentication system is already implemented using JWT.
+
+Now your task is to design and implement a robust, scalable Courses module.
+
+TECH STACK:
+
+* Backend: Node.js + Express
+* Database: PostgreSQL
+* ORM: Prisma (preferred) or Sequelize (choose one and stay consistent with auth system)
+* Authentication: JWT (already implemented)
+
+PROJECT CONTEXT:
+This platform is designed for students, school dropouts, and adult learners preparing for MSCE exams. Courses represent structured subjects like Mathematics, Biology, English, etc.
+
+Each course will later contain lessons, quizzes, and AI-assisted learning features.
+
+We have two roles:
+
+* admin → can create/manage courses
+* student → can view and enroll/access courses
+
+MVP GOAL:
+Allow admins to create and manage courses, and students to view and access them.
+
+---
+
+1. DATABASE DESIGN (COURSES TABLE)
+
+Design a PostgreSQL schema for courses with:
+
+* id (UUID, primary key)
+* title (string, required)
+* description (text)
+* subject (string) — e.g., Mathematics, Biology
+* level (string) — e.g., MSCE
+* thumbnailUrl (string, optional)
+* isPublished (boolean, default false)
+* createdBy (foreign key → users.id)
+* createdAt
+* updatedAt
+
+RELATIONSHIPS:
+
+* A course belongs to a user (admin who created it)
+* A course will later have many lessons
+
+---
+
+2. OPTIONAL (LIGHT MVP FEATURE)
+   If simple to implement, add:
+
+ENROLLMENT TABLE:
+
+* id
+* userId (FK)
+* courseId (FK)
+* createdAt
+
+This allows tracking which students are enrolled.
+
+---
+
+3. API ENDPOINTS
+
+Implement the following RESTful endpoints:
+
+PUBLIC (students):
+
+* GET /courses
+  → Return only published courses
+
+* GET /courses/:id
+  → Return single course details (only if published)
+
+ADMIN ONLY:
+
+* POST /courses
+  → Create a new course
+
+* PUT /courses/:id
+  → Update course details
+
+* DELETE /courses/:id
+  → Delete course
+
+* PATCH /courses/:id/publish
+  → Toggle isPublished (publish/unpublish)
+
+ENROLLMENT (if implemented):
+
+* POST /courses/:id/enroll
+  → Student enrolls in a course
+
+* GET /users/me/courses
+  → Get courses the student is enrolled in
+
+---
+
+4. AUTHORIZATION RULES
+
+* Only admins can:
+
+  * Create courses
+  * Update courses
+  * Delete courses
+  * Publish/unpublish courses
+
+* Students:
+
+  * Can only view published courses
+  * Can enroll (if enrollment is implemented)
+
+---
+
+5. CONTROLLER LOGIC
+
+Ensure controllers handle:
+
+* Validation (title required, etc.)
+* Proper error handling (course not found, unauthorized)
+* Filtering:
+
+  * Only published courses for public endpoints
+
+---
+
+6. MIDDLEWARE USAGE
+
+Use existing middleware:
+
+* protectRoute → ensures user is logged in
+* requireAdmin → restrict admin-only routes
+
+---
+
+7. RESPONSE FORMAT
+
+Follow consistent API format:
+
+Success:
+{
+"success": true,
+"data": {...}
+}
+
+Error:
+{
+"success": false,
+"message": "Error message"
+}
+
+---
+
+8. PERFORMANCE & SCALABILITY
+
+* Add pagination to GET /courses:
+
+  * ?page=1&limit=10
+
+* Use indexing on:
+
+  * subject
+  * isPublished
+
+---
+
+9. PROJECT STRUCTURE
+
+Follow clean architecture:
+
+* /routes/course.routes.js
+* /controllers/course.controller.js
+* /models or prisma schema
+* /services (optional but recommended)
+
+---
+
+10. FRONTEND INTEGRATION NOTES
+
+The React frontend will:
+
+* Fetch all courses for display
+* Display course cards (title, subject, thumbnail)
+* Call enroll endpoint when user clicks “Enroll”
+* Use JWT token for protected requests
+
+---
+
+11. OUTPUT REQUIREMENTS
+
+Provide full working implementation:
+
+* Prisma/Sequelize model
+* Controllers
+* Routes
+* Middleware usage
+* Sample test data (optional but helpful)
+
+Include clear comments explaining:
+
+* Key logic
+* Authorization checks
+* Data relationships
+
+---
+
+GOAL:
+
+Build a clean, scalable Courses module that serves as the foundation for lessons, quizzes, and the entire learning experience.
+
+Avoid overengineering, but ensure production-quality structure and security.

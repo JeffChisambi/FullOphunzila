@@ -1,0 +1,207 @@
+You are updating an existing **Admin Dashboard (React + TypeScript + Tailwind)** and **Student Learning System** to support embedding **interactive experiments (labs/simulations)** directly inside lesson subtopics.
+
+The platform already has:
+
+* Lessons → Topics → Subtopics → Explanation Blocks
+* Experiment engine (e.g., myPhysicsLab or custom simulations)
+* Backend: Node.js + Express + PostgreSQL
+
+---
+
+## 🎯 OBJECTIVE
+
+Enhance the **Subtopic Builder** so that admins can:
+
+* Attach one or more experiments to a subtopic
+* Position experiments alongside explanations
+* Deliver a seamless **theory + practical learning experience**
+
+Students must be able to interact with experiments **within the lesson flow**, not separately.
+
+---
+
+## 🧱 FEATURE OVERVIEW
+
+---
+
+## 🛠️ ADMIN SIDE — SUBTOPIC BUILDER UPDATE
+
+---
+
+### 1. Experiment Integration Panel
+
+Inside each **Subtopic Editor**, add a new section:
+
+👉 “Experiments / Labs”
+
+---
+
+### Features:
+
+* 🔍 Search existing experiments
+* 📂 Filter by:
+
+  * Subject
+  * Topic
+* ➕ Attach experiment to subtopic
+
+---
+
+### 2. Experiment Placement Control
+
+Admins must be able to:
+
+* Place experiment:
+
+  * Before explanation
+  * Between explanation blocks
+  * After explanation
+
+---
+
+### 3. Experiment Configuration
+
+For each embedded experiment:
+
+* Title (editable override)
+* Description (optional)
+* Display mode:
+
+  * Inline (within lesson flow)
+  * Fullscreen (opens modal)
+
+---
+
+### 4. Multiple Experiments Support
+
+* Allow multiple experiments per subtopic
+* Reorder using drag-and-drop
+
+---
+
+## 🎓 STUDENT SIDE — LESSON EXPERIENCE
+
+---
+
+### 1. Inline Experiment Rendering
+
+When a student reaches a subtopic:
+
+* Experiments appear **inside the learning flow**
+* Positioned exactly where admin placed them
+
+---
+
+### 2. Interaction Experience
+
+Students can:
+
+* Interact with simulation (e.g., adjust variables)
+* Reset experiment
+* Replay experiment
+
+---
+
+### 3. Guided Learning Layer (IMPORTANT)
+
+Each experiment should include:
+
+* “What to Observe” section
+* “Try This” prompts
+* “Explain This” (connect to AI tutor)
+
+---
+
+---
+
+### 4. AI Tutor Integration (Optional MVP Extension)
+
+* Student can ask:
+
+  * “Why did this happen?”
+* AI responds based on:
+
+  * Experiment context
+  * Subtopic explanation
+
+---
+
+## 🔌 BACKEND API REQUIREMENTS
+
+---
+
+### Experiments
+
+* `GET /experiments`
+* `GET /experiments/:id`
+
+---
+
+### Subtopic Updates
+
+Update subtopic schema:
+
+```id="exp12"
+{
+  subtopicId: string,
+  experiments: [
+    {
+      experimentId: string,
+      position: number,
+      placement: "before" | "between" | "after",
+      displayMode: "inline" | "modal"
+    }
+  ]
+}
+```
+
+---
+
+### Endpoints:
+
+* `POST /subtopics/:id/experiments`
+* `PUT /subtopics/:id/experiments`
+* `DELETE /subtopics/:id/experiments/:experimentId`
+
+---
+
+## ⚙️ SYSTEM LOGIC
+
+* Only show experiments relevant to subject
+* Ensure experiments load **lazily** (performance)
+* Prevent duplicate experiment attachments
+* Sync order with explanation blocks
+
+---
+
+## 🎨 UX DESIGN PRINCIPLES
+
+* Seamless integration (no context switching)
+* Clear separation:
+
+  * Theory (text)
+  * Practice (experiment)
+* Beginner-friendly instructions
+* Mobile responsive
+
+---
+
+## 🚀 OUTPUT REQUIREMENTS
+
+* Updated Admin Subtopic Builder with experiment embedding
+* Fully working Student Lesson Viewer with inline experiments
+* API integration for experiment linking
+* Smooth performance and lazy loading
+* Clean, modular, scalable code
+
+---
+
+## 🌍 FINAL GOAL
+
+Create a system where:
+
+* Students **learn → interact → understand** in one flow
+* Experiments reinforce theoretical concepts
+* Learning becomes **practical, visual, and engaging**
+
+This should feel like a **real digital laboratory inside the lesson**, not a separate feature.

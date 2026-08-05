@@ -1,0 +1,22 @@
+<svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Scale Body -->
+  <rect x="20" y="40" width="260" height="100" rx="15" fill="url(#bodyGrad)" stroke="#1e293b" stroke-width="2" />
+  
+  <!-- Measuring Plate -->
+  <ellipse cx="150" cy="50" rx="100" ry="30" fill="url(#plateGrad)" stroke="#cbd5e1" stroke-width="1" />
+  <ellipse cx="150" cy="46" rx="90" ry="25" fill="none" stroke="white" stroke-opacity="0.2" stroke-width="1" />
+
+  <!-- LED Display -->
+  <rect x="100" y="90" width="100" height="40" rx="5" fill="#020617" stroke="#1e293b" stroke-width="1" />
+</svg>

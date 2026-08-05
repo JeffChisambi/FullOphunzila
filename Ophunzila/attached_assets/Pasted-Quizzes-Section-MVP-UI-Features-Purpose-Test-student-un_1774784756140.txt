@@ -1,0 +1,115 @@
+Quizzes Section (MVP) — UI Features
+🎯 Purpose
+Test student understanding
+Reinforce learning after lessons
+Track performance
+
+👉 Think: simple, exam-style practice
+
+🧱 1. Quizzes List Page (Entry Screen)
+
+This is where students see available quizzes.
+
+📦 Quiz Cards / List
+Each quiz card shows:
+Quiz Title
+Example: “Algebra Basics Quiz”
+Subject Label
+Math / Biology / English
+Number of Questions
+e.g., “10 Questions”
+Estimated Time
+e.g., “~5 mins”
+Status Badge
+Not Started
+In Progress
+Completed
+🎯 Primary CTA Button
+“Start Quiz” (if not started)
+“Continue” (if in progress)
+“Review” (if completed)
+🔍 Optional (Simple MVP Filters)
+Filter by subject
+Search quizzes
+
+👉 Keep this minimal or skip in v1
+
+📭 Empty State
+
+If no quizzes available:
+
+Message:
+
+“No quizzes yet. Complete a lesson to unlock quizzes.”
+
+Button:
+“Go to Courses”
+🧠 2. Quiz Interface (Taking the Quiz)
+
+This is the core experience.
+
+🧾 Question Display
+Layout:
+One question per screen (BEST for MVP)
+Shows:
+Question number:
+“Question 3 of 10”
+Question text (clear and readable)
+Optional image (for diagrams later)
+🔘 Answer Options (MCQ)
+Multiple choice buttons (A, B, C, D)
+Large, clickable/tappable options
+Highlight selected answer
+▶️ Action Button
+“Next” (after selecting answer)
+
+👉 Prevent moving forward without selecting (optional)
+
+📊 Progress Indicator
+Top progress bar OR
+“3 / 10” indicator
+
+👉 Helps reduce anxiety and guide pacing
+
+⏱️ Optional (Skip for MVP if needed)
+Timer per quiz
+✅ 3. Submission & Results Screen
+
+After finishing the quiz:
+
+🎉 Score Summary Card
+Displays:
+Final score:
+“You scored 7/10”
+Percentage:
+“70%”
+Simple message:
+“Good job!” or “Keep practicing!”
+📊 Performance Feedback
+Number correct vs incorrect
+Optional:
+Highlight weak areas
+🔁 Action Buttons
+“Retake Quiz”
+“Go to Course”
+“Try Another Quiz”
+📈 4. Quiz History (Light MVP)
+
+Inside quiz section or progress:
+
+Shows:
+Past quizzes taken
+Score per quiz
+Date attempted
+
+👉 UI Format:
+
+Simple list or small cards
+📱 5. Mobile UX (VERY IMPORTANT)
+
+Since most users will use phones:
+
+One question per screen (no clutter)
+Big buttons for answers
+Sticky “Next” button at bottom
+Minimal scrolling

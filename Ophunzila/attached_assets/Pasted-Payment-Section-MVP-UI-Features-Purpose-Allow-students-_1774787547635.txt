@@ -1,0 +1,139 @@
+Payment Section (MVP) — UI Features
+🎯 Purpose
+Allow students to pay for access (monthly or term-based)
+Show clear status of subscription
+Build trust and transparency
+
+👉 Think: simple, clear, no confusion
+
+🧱 1. Payment Overview (Main Screen)
+
+This is the first thing users see.
+
+📊 Subscription Status Card (Top Priority)
+Shows:
+Current Plan
+“Term Plan (3 Months)”
+Status
+Active ✅
+Expired ❌
+Pending ⏳
+Expiry Date
+“Expires on: 30 June 2026”
+🎯 Visual Style:
+Card with clear contrast
+Status color:
+Green → Active
+Red → Expired
+Yellow → Pending
+🔘 CTA Button:
+If expired:
+“Renew Now”
+If active:
+“Upgrade / Extend Plan”
+💰 2. Pricing Plans Section
+
+Simple and clear—don’t overcomplicate.
+
+📦 Plan Cards
+Each card includes:
+Plan Name:
+Monthly Plan
+Term Plan (Recommended)
+Price:
+e.g., “MWK 15,000 / term”
+Duration:
+“3 Months Access”
+Features (short list):
+Access to all courses
+AI tutor support
+Quizzes & mock exams
+⭐ Highlight:
+Mark Term Plan as:
+“Recommended” or “Best Value”
+🔘 CTA:
+“Choose Plan”
+💳 3. Payment Method Selection
+
+Keep it very simple for MVP.
+
+📱 Options (depending on your region):
+Mobile Money (Airtel Money, TNM Mpamba)
+Bank transfer (optional)
+UI Layout:
+Radio buttons or cards:
+“Pay with Airtel Money”
+“Pay with Mpamba”
+📌 When selected:
+
+Show input fields:
+
+Phone number
+Name (optional)
+🧾 4. Payment Confirmation Screen
+
+After user chooses plan:
+
+Summary Card:
+Selected Plan
+Amount
+Payment method
+🔘 CTA:
+“Confirm Payment”
+📌 Instruction Text (VERY IMPORTANT):
+
+For mobile money:
+
+“You will receive a prompt on your phone. Enter your PIN to complete payment.”
+
+⏳ 5. Payment Processing State
+UI:
+Loading spinner
+
+Message:
+
+“Processing your payment…”
+
+✅ 6. Success Screen
+Shows:
+✅ “Payment Successful”
+Plan activated
+Expiry date
+🔘 CTA:
+“Go to Dashboard”
+“Start Learning”
+❌ 7. Failure / Error State
+Shows:
+❌ “Payment Failed”
+Reason (if available)
+🔘 CTA:
+“Try Again”
+“Choose Another Method”
+📜 8. Payment History (Light MVP)
+
+Simple list of past payments:
+
+Each item shows:
+Date
+Amount
+Status (Success / Failed)
+
+👉 UI:
+
+Clean list or small cards
+📭 9. Empty State
+
+If no payments yet:
+
+“No payments made yet”
+
+CTA:
+“Choose a Plan”
+📱 10. Mobile UX (VERY IMPORTANT)
+
+Your users will likely use phones:
+
+Large buttons
+Simple steps (no clutter)
+Clear instructions
+Minimal typing

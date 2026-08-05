@@ -1,0 +1,249 @@
+You are building a **Student Learning Scheduler System** inside an existing **React + TypeScript + Tailwind student dashboard**, connected to a **Node.js + Express + PostgreSQL backend**.
+
+This feature is critical for helping students stay **consistent, disciplined, and on track**, especially for MSCE preparation.
+
+The design must be **simple, motivating, and intelligent**, suitable for both young students and adult learners.
+
+---
+
+## 🎯 OBJECTIVE
+
+Create a **calendar-based learning scheduler** that:
+
+* Helps students plan what subjects to study
+* Automatically generates study schedules
+* Sends reminders for scheduled lessons
+* Allows flexibility (snooze/reschedule)
+* Keeps students accountable and on track
+
+---
+
+## 🧱 CORE FEATURES
+
+---
+
+## 📅 1. CALENDAR UI (MAIN VIEW)
+
+### Layout:
+
+* Monthly / Weekly toggle view
+* Clean calendar grid
+
+### Each Day Displays:
+
+* Scheduled subjects (e.g., Math, Biology)
+* Number of lessons planned
+* Progress indicator (completed vs pending)
+
+---
+
+### Interactions:
+
+* Click a day → opens **Day Detail Panel**
+* Highlight:
+
+  * Today
+  * Upcoming tasks
+  * Missed sessions (in red)
+
+---
+
+## 📝 2. STUDY SCHEDULING
+
+### Manual Scheduling:
+
+Students can:
+
+* Select a subject
+* Choose date and time
+* Assign:
+
+  * Specific lesson OR
+  * General study session
+
+---
+
+### Smart Scheduling (IMPORTANT):
+
+System can auto-generate schedule based on:
+
+* Enrolled subjects
+* Number of lessons remaining
+* Exam timeline (if available)
+
+---
+
+### Smart Logic Example:
+
+* Balance subjects across the week
+* Avoid overload in one day
+* Prioritize weak subjects (future enhancement)
+
+---
+
+## ⏰ 3. REMINDERS SYSTEM
+
+### Automatic Reminders:
+
+* Trigger before scheduled session:
+
+  * 10 minutes before
+  * 1 hour before (optional)
+
+---
+
+### Notification Types:
+
+* In-app notifications
+* Optional push notifications (future-ready)
+
+---
+
+### Reminder Content Example:
+
+“📘 Time to study Mathematics — Lesson 3 is scheduled now.”
+
+---
+
+## 😴 4. SNOOZE & RESCHEDULE (CRITICAL UX)
+
+Students must have flexibility.
+
+---
+
+### Options:
+
+When reminder triggers:
+
+* ✅ Start Now
+
+* ⏰ Snooze:
+
+  * 10 min
+  * 30 min
+  * 1 hour
+
+* 🔁 Reschedule:
+
+  * Pick new time/day
+
+---
+
+### Behavior:
+
+* Snoozed tasks reappear automatically
+* Missed tasks are flagged and suggested for rescheduling
+
+---
+
+## 📊 5. DAILY TASK PANEL
+
+When a user clicks a day:
+
+### Show:
+
+* List of scheduled sessions
+* Status:
+
+  * Completed
+  * Pending
+  * Missed
+
+---
+
+### Actions:
+
+* Start Lesson (deep link to lesson)
+* Mark as complete
+* Reschedule
+
+---
+
+## 🧠 6. LEARNING CONSISTENCY TRACKING
+
+### UI Elements:
+
+* Weekly streak counter 🔥
+* Progress bar for planned vs completed sessions
+* “You are on track / falling behind” indicator
+
+---
+
+## 🔌 7. API REQUIREMENTS
+
+---
+
+### Schedule
+
+* `POST /schedule`
+* `GET /schedule?userId=&date=`
+* `PUT /schedule/:id`
+* `DELETE /schedule/:id`
+
+---
+
+### Fields:
+
+```
+{
+  userId: string,
+  subjectId: string,
+  lessonId?: string,
+  date: string,
+  time: string,
+  status: "pending" | "completed" | "missed",
+  snoozedUntil?: string
+}
+```
+
+---
+
+### Reminders
+
+* `POST /reminders`
+* `GET /reminders?userId=`
+
+---
+
+## ⚙️ SYSTEM LOGIC
+
+* Automatically mark session as “missed” if not completed
+* Suggest rescheduling missed sessions
+* Prevent overlapping sessions
+* Sync with enrolled subjects only
+
+---
+
+## 🎨 UX DESIGN PRINCIPLES
+
+* Very clean and minimal (avoid overwhelming users)
+* Color cues:
+
+  * Green → completed
+  * Yellow → upcoming
+  * Red → missed
+* Large clickable areas (mobile friendly)
+* Beginner-friendly language
+
+---
+
+## 🚀 OUTPUT REQUIREMENTS
+
+* Fully functional calendar scheduler UI
+* Integrated with backend APIs
+* Smart scheduling logic implemented
+* Reminder + snooze system working
+* Clean, modular, scalable code
+
+---
+
+## 🌍 FINAL GOAL
+
+Create a system where:
+
+* Students always know **what to study and when**
+* They receive **timely reminders**
+* They can **adapt their schedule without frustration**
+* They stay **consistent and complete their learning journey**
+
+This feature should feel like a **personal study coach**, not just a calendar.

@@ -1,0 +1,107 @@
+{
+  "id": "photosynthesis-light-lab",
+  "title": "Light and Photosynthesis",
+  "subject": "Biology",
+  "difficulty": "beginner",
+  "globalVariables": {
+    "best_setup": "sunlight"
+  },
+  "assets": [
+    {
+      "id": "sunlight_plant",
+      "type": "interactive",
+      "url": "",
+      "width": 170,
+      "height": 98,
+      "initialTransform": { "x": 90, "y": 210, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#fef3c7", "stroke": "#d97706", "cornerRadius": 20 }
+    },
+    {
+      "id": "dark_plant",
+      "type": "interactive",
+      "url": "",
+      "width": 170,
+      "height": 98,
+      "initialTransform": { "x": 320, "y": 210, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#e2e8f0", "stroke": "#475569", "cornerRadius": 20 }
+    },
+    {
+      "id": "result_note",
+      "type": "text",
+      "url": "",
+      "width": 420,
+      "height": 110,
+      "initialText": "Compare the two potted plants. One receives sunlight and the other is kept in the dark.",
+      "initialTransform": { "x": 130, "y": 92, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#14532d", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "photosynthesis_input",
+      "type": "multiple_choice",
+      "label": "Which plant is more likely to make starch successfully?",
+      "choices": [
+        { "id": "sunlight", "label": "The plant in sunlight" },
+        { "id": "dark", "label": "The plant kept in darkness" }
+      ],
+      "validation": { "requiredValue": "sunlight" },
+      "feedback": { "hint": "Plants need light energy for photosynthesis.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Observe the setups",
+      "description": "Compare the plant in sunlight with the plant kept in darkness.",
+      "instruction": "Click each plant card to review its condition.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Predict the outcome",
+      "description": "Use photosynthesis knowledge to decide which plant makes starch.",
+      "instruction": "Choose the plant more likely to photosynthesize successfully.",
+      "expectedInteraction": { "type": "input", "correctValue": "sunlight" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Observe dark plant",
+      "eventType": "click",
+      "eventPayload": { "targetId": "dark_plant" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "result_note", "text": "Dark plant: very little light means little or no photosynthesis." } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Observe sunlight plant",
+      "eventType": "click",
+      "eventPayload": { "targetId": "sunlight_plant" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "result_note", "text": "Sunlight plant: it has the light energy needed to make food." } },
+        { "type": "show_input", "payload": { "inputId": "photosynthesis_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Photosynthesis conclusion",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "photosynthesis_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "photosynthesis_input", "expectedValue": "sunlight" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "result_note", "text": "Correct. Light is needed for photosynthesis, so the sunlit plant is more likely to make starch." } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+
+// test admin:
+Email: admin@example.com
+Password: admin123
+
+when i click a navigation link, i see a quick flsh of a blank page. its very sublte but noticeable. whats causing it and can you fix it

@@ -1,0 +1,118 @@
+{
+  "id": "filtration-separation-lab",
+  "title": "Separate Sand From Water",
+  "subject": "Chemistry",
+  "difficulty": "beginner",
+  "globalVariables": {
+    "best_method": "filtration"
+  },
+  "assets": [
+    {
+      "id": "muddy_mix",
+      "type": "interactive",
+      "url": "",
+      "width": 170,
+      "height": 90,
+      "initialTransform": { "x": 90, "y": 220, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#fef3c7", "stroke": "#a16207", "cornerRadius": 18 }
+    },
+    {
+      "id": "funnel_setup",
+      "type": "interactive",
+      "url": "",
+      "width": 170,
+      "height": 90,
+      "initialTransform": { "x": 310, "y": 220, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#e0f2fe", "stroke": "#0284c7", "cornerRadius": 18 }
+    },
+    {
+      "id": "evaporation_dish",
+      "type": "interactive",
+      "url": "",
+      "width": 170,
+      "height": 90,
+      "initialTransform": { "x": 530, "y": 220, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#f1f5f9", "stroke": "#475569", "cornerRadius": 18 }
+    },
+    {
+      "id": "lab_text",
+      "type": "text",
+      "url": "",
+      "width": 500,
+      "height": 120,
+      "initialText": "A mixture contains water and insoluble sand. Click the method you would choose first.",
+      "initialTransform": { "x": 120, "y": 92, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#0f172a", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "residue_input",
+      "type": "multiple_choice",
+      "label": "After filtration, where is the sand found?",
+      "choices": [
+        { "id": "filter", "label": "On the filter paper as residue" },
+        { "id": "filtrate", "label": "Mixed into the filtrate" },
+        { "id": "air", "label": "It disappears into the air" }
+      ],
+      "validation": { "requiredValue": "filter" },
+      "feedback": { "hint": "The insoluble solid is trapped by the filter paper.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Choose a separation method",
+      "description": "Identify the best first method for sand and water.",
+      "instruction": "Click the apparatus you would use first.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Interpret the result",
+      "description": "Use the separation result to answer the checkpoint.",
+      "instruction": "Choose where the sand remains after filtration.",
+      "expectedInteraction": { "type": "input", "correctValue": "filter" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Incorrect evaporation choice",
+      "eventType": "click",
+      "eventPayload": { "targetId": "evaporation_dish" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "lab_text", "text": "Evaporation can recover a dissolved solid later, but insoluble sand is best removed by filtration first." } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Filtration selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "funnel_setup" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "lab_text", "text": "Correct. The water passes through as filtrate and the sand remains as residue." } },
+        { "type": "show_input", "payload": { "inputId": "residue_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Residue identified",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "residue_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "residue_input", "expectedValue": "filter" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "lab_text", "text": "Great. In filtration, the solid stays on the filter paper while the liquid passes through." } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    }
+  ]
+}

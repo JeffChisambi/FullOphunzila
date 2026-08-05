@@ -1,0 +1,1 @@
+require("./seed-subject-syllabus");

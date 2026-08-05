@@ -1,0 +1,147 @@
+You are extending an existing backend (Node.js + Express + PostgreSQL + Prisma).
+
+The authentication system is already implemented.
+
+Your task is to redesign and implement the Courses module to support structured academic learning for MSCE preparation.
+
+---
+
+TECH STACK:
+
+* Node.js + Express
+* PostgreSQL
+* Prisma ORM
+* JWT authentication
+
+---
+
+PROJECT STRUCTURE REQUIREMENTS:
+
+We are NOT building simple “courses”.
+
+We are building a structured academic system:
+
+LEVEL → SUBJECT → LESSONS
+
+Example:
+
+* Level: Form 4
+* Subjects: Mathematics, Biology, English
+
+---
+
+1. DATABASE DESIGN
+
+Create the following models:
+
+LEVELS TABLE:
+
+* id (UUID)
+* name (e.g., "Form 4")
+* createdAt
+
+COURSES (SUBJECTS) TABLE:
+
+* id (UUID)
+* title (e.g., "Mathematics")
+* description
+* levelId (FK → levels.id)
+* isPublished (boolean)
+* createdBy (admin)
+* createdAt
+
+ENROLLMENTS TABLE:
+
+* id
+* userId
+* levelId
+* createdAt
+
+SUBJECT_SELECTION TABLE:
+
+* id
+* userId
+* courseId
+* createdAt
+
+---
+
+2. CORE LOGIC
+
+* Student enrolls in a LEVEL (e.g., Form 4)
+* System returns all subjects (courses) under that level
+* Student selects subjects of interest
+* Only selected subjects are shown in dashboard
+
+---
+
+3. API ENDPOINTS
+
+LEVELS:
+
+* GET /levels
+* GET /levels/:id
+
+COURSES (SUBJECTS):
+
+* GET /courses?levelId=
+* GET /courses/:id
+
+ADMIN:
+
+* POST /levels
+* POST /courses
+* PUT /courses/:id
+* DELETE /courses/:id
+* PATCH /courses/:id/publish
+
+ENROLLMENT:
+
+* POST /levels/:id/enroll
+* GET /users/me/level
+
+SUBJECT SELECTION:
+
+* POST /courses/:id/select
+* GET /users/me/courses
+
+---
+
+4. AUTHORIZATION
+
+* Only admins can create/update/delete levels and courses
+* Students:
+
+  * Enroll in a level
+  * Select subjects
+
+---
+
+5. FRONTEND FLOW SUPPORT
+
+Ensure APIs support this flow:
+
+1. Student enrolls in Form 4
+2. System fetches all Form 4 subjects
+3. Student selects subjects
+4. Dashboard shows only selected subjects
+
+---
+
+6. OUTPUT
+
+Provide:
+
+* Prisma schema
+* Controllers
+* Routes
+* Middleware usage
+* Clean, modular code
+
+---
+
+GOAL:
+
+Create a structured academic system that supports levels (Form 1–4), subject selection, and future lesson progression.
+
+Avoid treating courses as standalone — they must belong to levels.

@@ -1,0 +1,32 @@
+<svg width="200" height="250" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="white" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="white" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Beaker Outline -->
+  <path d="M40 20 L40 220 Q40 240 60 240 L140 240 Q160 240 160 220 L160 20" 
+        fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+  <path d="M30 20 L170 20" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Measurement Lines -->
+  <g>
+    <line x1="120" y1="190" x2="160" y2="190" stroke="#64748b" stroke-width="1.5" />
+    <text x="115" y="194" font-size="10" fill="#64748b" text-anchor="end">50ml</text>
+    
+    <line x1="120" y1="140" x2="160" y2="140" stroke="#64748b" stroke-width="1.5" />
+    <text x="115" y="144" font-size="10" fill="#64748b" text-anchor="end">100ml</text>
+    
+    <line x1="120" y1="90" x2="160" y2="90" stroke="#64748b" stroke-width="1.5" />
+    <text x="115" y="94" font-size="10" fill="#64748b" text-anchor="end">150ml</text>
+    
+    <line x1="120" y1="40" x2="160" y2="40" stroke="#64748b" stroke-width="1.5" />
+    <text x="115" y="44" font-size="10" fill="#64748b" text-anchor="end">200ml</text>
+  </g>
+
+  <!-- Glass Highlight -->
+  <rect x="50" y="40" width="15" height="180" rx="7" fill="url(#glassGrad)" />
+</svg>

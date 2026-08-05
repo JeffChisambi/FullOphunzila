@@ -1,0 +1,149 @@
+You are building the **Lesson UI** for an online learning platform. The frontend is built in **React** and currently uses dummy data.
+
+Your task is to **replace dummy data with live data from the backend APIs** and implement all lesson functionalities for the MVP.
+
+---
+
+## TECH STACK
+
+* Frontend: React
+* State Management: React Context or Redux (use what fits best)
+* Styling: Tailwind CSS or existing project styles
+* Backend API: Node.js + Express + PostgreSQL + Prisma (already implemented)
+* Authentication: JWT (already handled, token stored in localStorage/cookies)
+
+---
+
+## PROJECT CONTEXT
+
+Each lesson belongs to a **course** (subject), which belongs to a **level** (Form 4, Form 3…).
+Lessons are **ordered** and have multiple learning modes:
+
+* Video (YouTube or upload)
+* Reading (text content)
+* Audio (optional)
+
+Students can:
+
+* Choose their learning mode per lesson
+* Ask the **AI tutor** questions about lesson content
+* Take **end-of-lesson quiz**
+* Move to the next lesson if quiz score ≥ 80%
+* Skip to quiz if they already know the lesson
+
+---
+
+## 1️⃣ DATA FETCHING
+
+Use **backend APIs**:
+
+* Fetch lessons of a course: `GET /courses/:id/lessons`
+* Fetch lesson content: `GET /lessons/:id`
+* Submit quiz attempt: `POST /lessons/:id/attempts`
+* Fetch next lesson info: `GET /lessons/:id/next`
+* Use JWT token for protected routes
+
+---
+
+## 2️⃣ COMPONENT STRUCTURE
+
+### Suggested Components:
+
+1. **LessonContainer**
+
+   * Fetches lesson details and content from backend
+   * Shows lesson title, description, and current mode
+
+2. **LessonModeSwitcher**
+
+   * Tabs/buttons to switch between video, reading, and audio
+   * Dynamically load content based on selected mode
+
+3. **LessonContent**
+
+   * Displays video player, reading text, or audio player
+   * Ensure smooth switching without losing progress
+
+4. **AITutorPanel**
+
+   * Sidebar component
+   * Sends lesson context to AI API
+   * Allows user to ask questions
+   * Displays AI responses in English or Malawian languages
+
+5. **EndOfLessonQuiz**
+
+   * Displays quiz questions fetched from backend
+   * Submits answers to `POST /lessons/:id/attempts`
+   * Shows score and pass/fail message
+   * On passing (≥ 80%), fetch next lesson and unlock automatically
+
+6. **ProgressNavigation**
+
+   * Shows next lesson button (disabled if current quiz not passed)
+   * Highlights completed lessons
+   * Fetch from `GET /users/me/progress?courseId=...`
+
+---
+
+## 3️⃣ UI FEATURES (MVP)
+
+* Responsive for mobile and desktop
+* Clear “mode” switching (Video / Reading / Audio)
+* AI tutor panel always visible, can expand/collapse
+* Quiz feedback:
+
+  * Pass ≥ 80% → enable “Next Lesson” button
+  * Fail → allow retry
+* Progress bar or lesson list showing completed lessons
+* Error handling if API fails or network error occurs
+
+---
+
+## 4️⃣ DATA MANAGEMENT
+
+* Use React state or Context to manage:
+
+  * Current lesson content
+  * Selected mode
+  * Quiz answers & results
+  * AI tutor responses
+* Ensure **all data comes from live backend**, not dummy data
+
+---
+
+## 5️⃣ DESIGN & UX NOTES
+
+* Keep navigation intuitive (previous / next lesson buttons)
+* Highlight lesson order and completion
+* Show clear instructions for quiz and AI tutor
+* Loading states for API calls
+* User-friendly error messages
+
+---
+
+## 6️⃣ INTEGRATION NOTES
+
+* Use **JWT token** stored in frontend for API requests
+* All protected endpoints must check token
+* Dynamic updates:
+
+  * After passing quiz → refresh progress & unlock next lesson
+* Ready for future features: AI explanations, VR lab integration
+
+---
+
+## 7️⃣ OUTPUT REQUIREMENTS
+
+Provide:
+
+* React components for all UI elements above
+* Full integration with backend APIs
+* Clean, modular code with comments
+* Functional MVP-ready Lesson page
+
+---
+
+### GOAL
+
+Replace dummy lesson data with live API data, implement all lesson modes, AI tutor, end-of-lesson quiz, and progress logic, ensuring smooth, sequential, structured learning for the students.

@@ -1,0 +1,41 @@
+8Error: <circle> attribute cy: Expected length, "undefined".Understand this error
+2Dashboard.tsx:124 Uncaught ReferenceError: useEffect is not defined
+    at Dashboard (Dashboard.tsx:124:3)
+    at renderWithHooks (chunk-CYR3URII.js?v=566d0eb4:11548:26)
+    at updateFunctionComponent (chunk-CYR3URII.js?v=566d0eb4:14582:28)
+    at mountLazyComponent (chunk-CYR3URII.js?v=566d0eb4:14833:23)
+    at beginWork (chunk-CYR3URII.js?v=566d0eb4:15918:22)
+    at HTMLUnknownElement.callCallback2 (chunk-CYR3URII.js?v=566d0eb4:3674:22)
+    at Object.invokeGuardedCallbackDev (chunk-CYR3URII.js?v=566d0eb4:3699:24)
+    at invokeGuardedCallback (chunk-CYR3URII.js?v=566d0eb4:3733:39)
+    at beginWork$1 (chunk-CYR3URII.js?v=566d0eb4:19765:15)
+    at performUnitOfWork (chunk-CYR3URII.js?v=566d0eb4:19198:20)Understand this error
+chunk-CYR3URII.js?v=566d0eb4:14032 The above error occurred in the <Dashboard> component:
+
+    at Dashboard (http://localhost:5000/src/pages/Dashboard.tsx:49:22)
+    at Suspense
+    at RenderedRoute (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:4131:5)
+    at Outlet (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:4537:26)
+    at main
+    at div
+    at div
+    at AppLayout (http://localhost:5000/src/components/dashboard/AppLayout.tsx:147:37)
+    at DashboardLayoutWrapper (http://localhost:5000/src/components/dashboard/DashboardLayoutWrapper.tsx:27:31)
+    at ProtectedRoute (http://localhost:5000/src/components/auth/ProtectedRoute.tsx:25:42)
+    at RenderedRoute (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:4131:5)
+    at Routes (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:4601:5)
+    at OnboardingProvider (http://localhost:5000/src/contexts/OnboardingContext.tsx:44:38)
+    at NotificationsProvider (http://localhost:5000/src/contexts/NotificationsContext.tsx:73:41)
+    at AuthProvider (http://localhost:5000/src/contexts/AuthContext.tsx:26:32)
+    at Router (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:4544:15)
+    at BrowserRouter (http://localhost:5000/node_modules/.vite/deps/react-router-dom.js?v=566d0eb4:5290:5)
+    at Provider (http://localhost:5000/node_modules/.vite/deps/chunk-ZZY6PJHL.js?v=566d0eb4:40:15)
+    at TooltipProvider (http://localhost:5000/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=566d0eb4:2419:5)
+    at ThemeProvider (http://localhost:5000/src/contexts/ThemeContext.tsx:29:33)
+    at QueryClientProvider (http://localhost:5000/node_modules/.vite/deps/@tanstack_react-query.js?v=566d0eb4:3194:3)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+logCapturedError @ chunk-CYR3URII.js?v=566d0eb4:14032Understand this error
+chunk-CYR3URII.js?v=566d0eb4:19413 Uncaught ReferenceError: useEffect is not defined

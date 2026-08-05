@@ -1,0 +1,150 @@
+{
+  "id": "acid-base-indicator-lab",
+  "title": "Acid and Base Indicator Challenge",
+  "subject": "Chemistry",
+  "difficulty": "beginner",
+  "globalVariables": {
+    "unknown_solution": "Vinegar"
+  },
+  "assets": [
+    {
+      "id": "unknown_beaker",
+      "type": "interactive",
+      "url": "",
+      "width": 180,
+      "height": 140,
+      "initialTransform": { "x": 90, "y": 170, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#fff7ed", "stroke": "#fb923c", "cornerRadius": 20 }
+    },
+    {
+      "id": "unknown_label",
+      "type": "text",
+      "url": "",
+      "width": 180,
+      "height": 40,
+      "initialText": "Unknown Solution",
+      "initialTransform": { "x": 90, "y": 130, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#7c2d12", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "indicator_dropper",
+      "type": "interactive",
+      "url": "",
+      "width": 120,
+      "height": 52,
+      "initialTransform": { "x": 360, "y": 112, "scale": 1 },
+      "draggable": true,
+      "surface": { "fill": "#e0f2fe", "stroke": "#0284c7", "cornerRadius": 18 }
+    },
+    {
+      "id": "indicator_label",
+      "type": "text",
+      "url": "",
+      "width": 150,
+      "height": 40,
+      "initialText": "Indicator Dropper",
+      "initialTransform": { "x": 345, "y": 76, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#075985", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "result_panel",
+      "type": "interactive",
+      "url": "",
+      "width": 240,
+      "height": 100,
+      "initialTransform": { "x": 330, "y": 284, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#eff6ff", "stroke": "#2563eb", "cornerRadius": 24 }
+    },
+    {
+      "id": "result_text",
+      "type": "text",
+      "url": "",
+      "width": 220,
+      "height": 70,
+      "initialText": "Observation: no change yet",
+      "initialTransform": { "x": 340, "y": 314, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#1e3a8a", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "classification_input",
+      "type": "multiple_choice",
+      "label": "What is the unknown solution most likely to be?",
+      "choices": [
+        { "id": "acid", "label": "Acid" },
+        { "id": "base", "label": "Base" },
+        { "id": "neutral", "label": "Neutral" }
+      ],
+      "validation": { "requiredValue": "acid" },
+      "feedback": { "hint": "The indicator turned red. Red often signals an acid.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Observe the setup",
+      "description": "Find the unknown solution and the indicator dropper.",
+      "instruction": "Study the setup, then click the dropper to pick it up.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Add indicator",
+      "description": "Drag the dropper into the beaker to test the liquid.",
+      "instruction": "Drag the indicator dropper onto the beaker.",
+      "expectedInteraction": { "type": "action" },
+      "aiHintContext": "You only need to overlap the dropper with the unknown solution."
+    },
+    {
+      "id": "step_3",
+      "title": "Classify the solution",
+      "description": "Use the colour change to classify the solution.",
+      "instruction": "Choose whether the solution is acidic, basic, or neutral.",
+      "expectedInteraction": { "type": "input", "correctValue": "acid" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Dropper selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "indicator_dropper" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "result_text", "text": "Observation: ready to test the solution" } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Indicator added to beaker",
+      "eventType": "drag_end",
+      "eventPayload": { "targetId": "indicator_dropper" },
+      "conditions": [
+        { "type": "overlap", "payload": { "targetId": "unknown_beaker" } }
+      ],
+      "actions": [
+        { "type": "move", "payload": { "targetId": "indicator_dropper", "x": 390, "y": 186 } },
+        { "type": "update_text", "payload": { "targetId": "result_text", "text": "Observation: the indicator turns red" } },
+        { "type": "show_input", "payload": { "inputId": "classification_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Correct classification",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "classification_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "classification_input", "expectedValue": "acid" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "result_text", "text": "Great work: vinegar is an acid." } },
+        { "type": "complete_step", "payload": { "stepId": "step_3" } }
+      ]
+    }
+  ]
+}

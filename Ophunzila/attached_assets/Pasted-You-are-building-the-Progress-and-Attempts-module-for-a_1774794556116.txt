@@ -1,0 +1,181 @@
+You are building the Progress and Attempts module for an existing full-stack online learning platform.
+
+This module will control **student progression through lessons**, enforce **quiz pass rules**, and integrate with lessons, courses, and quizzes.
+
+---
+
+## TECH STACK
+
+* Backend: Node.js + Express
+* Database: PostgreSQL
+* ORM: Prisma (or Sequelize, must be consistent with existing backend)
+* Authentication: JWT (already implemented)
+
+---
+
+## PROJECT CONTEXT
+
+Students enroll in levels (e.g., Form 4) and select subjects (courses). Each course has **ordered lessons**, each with multiple learning modes (video, reading, audio). Each lesson has an **end-of-lesson quiz**.
+
+The Progress / Attempts system must:
+
+* Track student progress per lesson
+* Record quiz attempts and scores
+* Enforce rules to unlock the next lesson
+* Support optional skipping if the student proves mastery
+* Prepare for integration with AI tutor and lesson content
+
+---
+
+## 1️⃣ DATABASE DESIGN
+
+Create the following tables:
+
+**Attempts Table:**
+
+* id (UUID, primary key)
+* userId (FK → users.id)
+* lessonId (FK → lessons.id)
+* score (integer, 0–100)
+* passed (boolean)
+* completedAt (timestamp)
+
+**Progress Table:**
+
+* id (UUID, primary key)
+* userId (FK → users.id)
+* courseId (FK → courses.id)
+* currentLessonId (FK → lessons.id)
+* completedLessons (array of lesson IDs or JSON)
+* lastUpdated (timestamp)
+
+---
+
+## 2️⃣ CORE LOGIC
+
+### Lesson Unlocking Rules:
+
+1. Student starts with the first lesson of a selected course.
+2. To move to the next lesson:
+
+   * Must complete the current lesson’s quiz **with ≥ 80% score**.
+   * OR, if “skip test” is allowed, student can take only the quiz; passing ≥ 80% unlocks the lesson.
+3. Lessons are unlocked **in order** (lesson sequence enforced).
+4. Completed lessons are stored in **Progress.completedLessons**.
+5. The system returns **next lesson details** dynamically to frontend.
+
+### Attempt Logic:
+
+* Record every quiz attempt in **Attempts table**
+* Update **Progress table** only when lesson is passed
+* Store multiple attempts for analytics and AI predictive features
+
+---
+
+## 3️⃣ API ENDPOINTS
+
+**Protected (JWT) for Students:**
+
+* `POST /lessons/:id/attempts`
+  → Submit quiz answers, calculate score, mark passed/failed
+
+* `GET /users/me/progress?courseId=`
+  → Returns current lesson, completed lessons, and next unlockable lesson
+
+* `GET /lessons/:id/next`
+  → Returns the next lesson the student can access based on progress
+
+**Admin (Optional for MVP):**
+
+* `GET /users/:id/progress`
+  → See progress of a student (for support / analytics)
+
+---
+
+## 4️⃣ BUSINESS RULES ENFORCED IN BACKEND
+
+* **Pass threshold:** 80%
+* **Sequential progression:** Cannot skip lessons unless system rule allows
+* **Multiple attempts:** Allowed; only the highest score counts
+* **Prevent cheating:** Cannot access next lesson without passing quiz (except skip test rule)
+
+---
+
+## 5️⃣ FRONTEND INTEGRATION
+
+Frontend will need:
+
+1. `GET /users/me/progress?courseId=` → to show dashboard progression bar
+2. `POST /lessons/:id/attempts` → to submit end-of-lesson quiz
+3. `GET /lessons/:id/next` → to show next lesson dynamically
+
+---
+
+## 6️⃣ RESPONSE STRUCTURE
+
+**Success:**
+
+```json
+{
+  "success": true,
+  "data": {
+    "currentLesson": {...},
+    "nextLesson": {...},
+    "completedLessons": [...]
+  }
+}
+```
+
+**Error:**
+
+```json
+{
+  "success": false,
+  "message": "Detailed error message"
+}
+```
+
+---
+
+## 7️⃣ PROJECT STRUCTURE
+
+Organize backend cleanly:
+
+* `/controllers/progress.controller.js`
+* `/routes/progress.routes.js`
+* `/services/progress.service.js` (optional for logic)
+* `/models` or Prisma schema
+* `/middleware` (reuse auth middleware)
+
+---
+
+## 8️⃣ SCALABILITY & FUTURE PROOF
+
+* Design tables to support multiple courses per student
+* Store multiple attempts for analytics (AI predictive features later)
+* Keep lesson unlock logic centralized (so AI tutor or VR lab can query progress)
+
+---
+
+## 9️⃣ COMMENTS & DOCUMENTATION
+
+* Include clear comments explaining:
+
+  * Unlocking logic
+  * Attempt scoring
+  * Pass/fail checks
+  * Progress updates
+
+---
+
+### GOAL
+
+Create a **robust, flexible, and scalable progression system** that:
+
+* Enforces lesson order
+* Tracks attempts & scores
+* Unlocks lessons dynamically
+* Supports skipping based on mastery
+* Can integrate with AI tutor, VR labs, and analytics
+
+Avoid overengineering, but make it production-ready for a growing user base.

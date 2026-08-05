@@ -1,0 +1,29 @@
+<svg width="120" height="100" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rockGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6e6e6e"/>
+      <stop offset="50%" stop-color="#4f4f4f"/>
+      <stop offset="100%" stop-color="#2e2e2e"/>
+    </linearGradient>
+
+    <radialGradient id="highlight" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rock shape -->
+  <path d="M20,60 
+           C15,40 35,20 60,25 
+           C85,20 105,40 95,65 
+           C85,85 60,90 40,80 
+           C25,75 20,60 20,60 Z"
+        fill="url(#rockGradient)" />
+
+  <!-- Subtle highlight -->
+  <ellipse cx="50" cy="40" rx="30" ry="20" fill="url(#highlight)" />
+
+  <!-- Small texture lines -->
+  <path d="M40 55 Q50 50 60 55" stroke="#3a3a3a" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M55 70 Q65 65 75 70" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.4"/>
+</svg>

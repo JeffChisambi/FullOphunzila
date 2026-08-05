@@ -1,0 +1,260 @@
+You are a senior React, TypeScript, Vite, TailwindCSS, Framer Motion, and frontend security engineer working on a production-grade learning platform.
+
+Your mission is to fully audit, debug, refactor, optimize, and secure the application.
+
+Do NOT do superficial fixes. Perform a deep root-cause investigation across the entire codebase and produce production-level solutions.
+
+OBJECTIVES:
+
+1. Fix all existing runtime, compile-time, UI, layout, state, import, and rendering issues.
+2. Detect hidden bugs and architectural weaknesses not explicitly mentioned.
+3. Detect and fix security vulnerabilities and unsafe frontend practices.
+4. Improve UX consistency, responsiveness, accessibility, and performance.
+5. Standardize the entire dashboard layout professionally.
+
+MANDATORY REQUIREMENTS:
+
+* Maintain existing functionality unless broken.
+* Preserve app architecture where possible.
+* Refactor duplicated logic into reusable hooks/components/utilities.
+* Use strict TypeScript typing everywhere.
+* Remove dead code, unreachable branches, unused imports, and unstable state logic.
+* Add proper loading, empty, and error states.
+* Ensure mobile responsiveness.
+* Prevent hydration/render mismatch issues.
+* Prevent memory leaks and infinite renders.
+* Use defensive programming practices.
+* Add comments only where necessary.
+* Ensure code is scalable and maintainable.
+
+==================================================
+CRITICAL BUGS TO FIX
+====================
+
+1. EXPERIMENTS PAGE LAYOUT
+
+* Experiments are visually off-centered.
+* Standardize spacing, alignment, container widths, and grid structure.
+* Ensure cards/components are perfectly centered across all breakpoints.
+* Remove conflicting height/overflow styles.
+* Fix the double-scrollbar issue.
+* Entire dashboard must use ONE professional scrollbar only.
+* Audit:
+
+  * overflow-auto
+  * overflow-scroll
+  * h-screen
+  * min-h-screen
+  * fixed containers
+  * nested scroll containers
+  * position fixed/absolute conflicts
+* Create a clean responsive dashboard layout system.
+
+==================================================
+2. COURSES.TSX RUNTIME FAILURE
+==============================
+
+ERROR:
+ReferenceError: setOnSearch is not defined
+
+Tasks:
+
+* Locate where setOnSearch is referenced.
+* Determine whether:
+
+  * wrong hook name
+  * missing state setter
+  * typo
+  * stale prop
+  * missing context
+  * incorrect destructuring
+* Fix root cause completely.
+* Ensure all search handlers are typed correctly.
+* Add fallback safety checks.
+* Prevent undefined function access everywhere.
+
+==================================================
+3. SVG / FRAMER MOTION ERRORS
+=============================
+
+ERRORS: <circle> attribute cx/cy undefined <rect> attribute width undefined
+
+Tasks:
+
+* Audit all SVG and Framer Motion components.
+* Identify undefined numeric props being passed into SVG elements.
+* Add safe defaults and validation guards.
+* Prevent rendering invalid SVG values.
+* Ensure animations never receive undefined dimensions.
+* Fix chart/render timing issues.
+* Ensure motion components wait for valid measurements before rendering.
+
+==================================================
+4. SCHEDULE.TSX INTERNAL SERVER ERROR
+=====================================
+
+ERROR:
+Expected ',', got '{'
+
+Tasks:
+
+* Locate syntax error near line 689.
+* Fix malformed JSX structure.
+* Validate:
+
+  * conditional rendering
+  * fragment nesting
+  * modal rendering
+  * missing parentheses
+  * JSX comments
+  * trailing commas
+  * object literals inside JSX
+* Ensure Schedule.tsx compiles cleanly.
+* Verify lazy-loaded imports resolve correctly.
+* Ensure Suspense boundaries work properly.
+
+==================================================
+5. DYNAMIC IMPORT FAILURES
+==========================
+
+ERROR:
+Failed to fetch dynamically imported module
+
+Tasks:
+
+* Audit all lazy imports.
+* Fix:
+
+  * invalid paths
+  * casing mismatches
+  * export/import mismatches
+  * broken Suspense usage
+  * circular dependencies
+* Add robust fallback loaders and error boundaries.
+
+==================================================
+6. REACT ERROR BOUNDARIES
+=========================
+
+Implement production-grade error boundaries:
+
+* Page-level boundaries
+* Widget/component boundaries
+* Async fallback UI
+* Graceful recovery states
+* Logging hooks for future monitoring
+
+Prevent entire app crashes from single component failures.
+
+==================================================
+7. SECURITY AUDIT (CRITICAL)
+============================
+
+Perform a frontend security audit and fix vulnerabilities including:
+
+A. XSS Protection
+
+* Audit dangerouslySetInnerHTML usage.
+* Sanitize dynamic HTML.
+* Escape unsafe content.
+
+B. Local Storage / Session Storage
+
+* Detect sensitive data storage.
+* Remove insecure token handling.
+* Prevent token leakage.
+
+C. API Security
+
+* Validate API payloads.
+* Add schema validation.
+* Prevent unsafe client-side trust assumptions.
+
+D. Environment Variables
+
+* Ensure secrets are never exposed in frontend bundles.
+* Audit Vite env usage.
+
+E. Route Protection
+
+* Verify protected routes cannot be bypassed.
+* Validate auth state race conditions.
+
+F. Dependency Audit
+
+* Detect outdated/vulnerable packages.
+* Suggest safer alternatives where necessary.
+
+G. Injection Risks
+
+* Audit query params, URL params, dynamic rendering, and user-generated content.
+
+H. CSP + Browser Security
+
+* Recommend Content Security Policy improvements.
+* Prevent iframe abuse where applicable.
+
+==================================================
+8. PERFORMANCE OPTIMIZATION
+===========================
+
+Audit and optimize:
+
+* unnecessary re-renders
+* unstable dependency arrays
+* large component trees
+* expensive animations
+* oversized bundles
+* excessive state updates
+* duplicate API requests
+* memory leaks
+* improper React Query usage
+
+Implement:
+
+* memoization
+* lazy loading
+* code splitting
+* virtualization where needed
+* optimized animation rendering
+
+==================================================
+9. ACCESSIBILITY + UX
+=====================
+
+Improve:
+
+* keyboard navigation
+* ARIA labels
+* semantic HTML
+* focus states
+* color contrast
+* responsive spacing
+* scrollbar styling
+* empty states
+* loading skeletons
+* modal accessibility
+* animation smoothness
+
+==================================================
+10. FINAL OUTPUT REQUIREMENTS
+=============================
+
+After completing fixes:
+
+1. Explain root causes for every major issue.
+2. List all files modified.
+3. Explain security vulnerabilities found.
+4. Explain performance optimizations implemented.
+5. Provide before/after architectural improvements.
+6. Ensure:
+
+   * npm run dev works
+   * npm run build succeeds
+   * TypeScript has zero critical errors
+   * No runtime console errors remain
+   * No duplicate scrollbars remain
+   * Layout is visually polished and centered
+   * Application behaves professionally in production.
+
+Do not stop after fixing visible errors. Continue auditing the entire application until the system is stable, secure, optimized, and production-ready.

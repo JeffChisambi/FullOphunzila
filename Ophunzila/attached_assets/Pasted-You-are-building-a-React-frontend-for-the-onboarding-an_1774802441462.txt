@@ -1,0 +1,110 @@
+You are building a React frontend for the onboarding and course enrollment flow of an online learning platform. The backend APIs are already implemented for Users, Levels, Courses, Enrollments, and Payments. The React dashboard currently uses dummy data, but the goal is to fully integrate with backend APIs.
+________________________________________
+TECH STACK
+•	Frontend: React
+•	Styling:  existing styles
+•	State Management: React Context or Redux
+•	Backend: Node.js + Express + PostgreSQL 
+•	Authentication: JWT (already implemented, stored in localStorage/cookies)
+________________________________________
+PROJECT CONTEXT
+When a student first registers, the system must guide them through structured onboarding:
+1.	Select level/form (e.g., Form 4)
+2.	Choose a payment plan (Free / Paid)
+3.	Choose a track: Sciences or Humanities
+4.	Select subjects based on chosen track:
+o	Free plan → allow only one subject
+o	Paid plan → allow all subjects
+5.	This information updates the student dashboard, including:
+o	Subjects visible
+o	Course access
+o	Progress tracking
+________________________________________
+1️⃣ COMPONENT STRUCTURE
+Suggested Components:
+1.	OnboardingContainer
+o	Main wrapper for the onboarding flow
+o	Handles step logic (Step 1 → Step 2 → … → Completion)
+2.	SelectLevel
+o	Fetch levels via GET /levels
+o	Display as cards or dropdown
+o	Store selected level in state/context
+3.	SelectPaymentPlan
+o	Options: Free / Paid
+o	Call backend endpoint POST /payments/initiate for paid plans
+o	Store plan type in state/context
+4.	SelectTrack
+o	Options: Sciences / Humanities
+o	Trigger GET /courses?track=... to fetch available subjects
+o	Store track in state/context
+5.	SelectSubjects
+o	Display subjects fetched from backend
+o	Enforce plan rules:
+	Free plan → only one subject selectable
+	Paid plan → multiple selection allowed
+o	On selection:
+	Call backend to enroll: POST /courses/:id/select or batch enroll for paid plan
+o	Show selected subjects dynamically
+6.	OnboardingSummary
+o	Show summary of choices: Level, Plan, Track, Subjects
+o	Confirm button → redirects to dashboard
+________________________________________
+2️⃣ API INTEGRATION
+Use the following backend endpoints:
+•	GET /levels → fetch available levels
+•	POST /levels/:id/enroll → enroll student in selected level
+•	POST /payments/initiate → initiate paid plan (if chosen)
+•	GET /courses?track= → fetch subjects based on track
+•	POST /courses/:id/select → enroll student in selected subject(s)
+•	GET /users/me/courses → confirm enrolled courses after onboarding
+________________________________________
+3️⃣ UI FEATURES / RULES
+•	Stepper progress bar showing onboarding stages
+•	Disabled next button until user completes current step
+•	Validation:
+o	Must select one level
+o	Must choose payment plan
+o	Must choose track
+o	Subject selection respects plan type
+•	Responsive layout for mobile and desktop
+•	Smooth animations / transitions between steps
+•	Real-time update of dashboard view once onboarding completes
+________________________________________
+4️⃣ STATE MANAGEMENT
+•	Store selections in Context or Redux:
+•	{
+•	  "levelId": "...",
+•	  "planType": "free | paid",
+•	  "track": "sciences | humanities",
+•	  "subjects": ["subjectId1", "subjectId2"]
+•	}
+•	Update backend as each choice is made (level, payment, subjects)
+•	OnboardingSummary reads state/context to show final confirmation
+________________________________________
+5️⃣ ERROR HANDLING
+•	Show user-friendly messages if:
+o	API fails (network or server error)
+o	User tries to select more subjects than allowed
+o	Payment fails
+•	Ensure the user cannot skip steps
+________________________________________
+6️⃣ FRONTEND DASHBOARD INTEGRATION
+•	After onboarding completion:
+o	Dashboard shows only the enrolled subjects
+o	Lessons displayed correspond to selected subjects
+o	Progress tracking aligns with courses selected
+________________________________________
+7️⃣ OUTPUT REQUIREMENTS
+•	Fully working React components for onboarding flow
+•	Connected to backend APIs
+•	Clean, modular, commented code
+•	Stepper workflow with validation and rules
+•	Dynamic updates to dashboard based on user selections
+________________________________________
+GOAL
+Create a seamless onboarding experience that ensures students:
+1.	Enroll in the correct level
+2.	Select an appropriate payment plan
+3.	Pick their track and subjects
+4.	Have dashboard reflect selections
+5.	Start learning immediately with correct permissions

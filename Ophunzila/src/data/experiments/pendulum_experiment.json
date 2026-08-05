@@ -1,0 +1,127 @@
+{
+  "id": "pendulum-period-lab",
+  "title": "Pendulum Period Explorer",
+  "subject": "Physics",
+  "difficulty": "beginner",
+  "globalVariables": {
+    "best_length": "long"
+  },
+  "assets": [
+    {
+      "id": "short_pendulum",
+      "type": "interactive",
+      "url": "",
+      "width": 160,
+      "height": 74,
+      "initialTransform": { "x": 90, "y": 148, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#ede9fe", "stroke": "#7c3aed", "cornerRadius": 22 }
+    },
+    {
+      "id": "long_pendulum",
+      "type": "interactive",
+      "url": "",
+      "width": 160,
+      "height": 74,
+      "initialTransform": { "x": 90, "y": 252, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#f5f3ff", "stroke": "#4c1d95", "cornerRadius": 22 }
+    },
+    {
+      "id": "short_label",
+      "type": "text",
+      "url": "",
+      "width": 150,
+      "height": 34,
+      "initialText": "Short pendulum",
+      "initialTransform": { "x": 95, "y": 170, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#5b21b6", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "long_label",
+      "type": "text",
+      "url": "",
+      "width": 150,
+      "height": 34,
+      "initialText": "Long pendulum",
+      "initialTransform": { "x": 95, "y": 274, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#4c1d95", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "reading_text",
+      "type": "text",
+      "url": "",
+      "width": 300,
+      "height": 80,
+      "initialText": "Tap a pendulum to compare 10-swing times",
+      "initialTransform": { "x": 310, "y": 192, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#1f2937", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "period_input",
+      "type": "multiple_choice",
+      "label": "Which pendulum had the longer period?",
+      "choices": [
+        { "id": "short", "label": "Short pendulum" },
+        { "id": "long", "label": "Long pendulum" }
+      ],
+      "validation": { "requiredValue": "long" },
+      "feedback": { "hint": "A longer pendulum usually takes more time to complete a swing.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Run the comparison",
+      "description": "Click each pendulum to compare the times.",
+      "instruction": "Click the short pendulum first, then the long pendulum.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Interpret the data",
+      "description": "Use the observations to decide which pendulum has the longer period.",
+      "instruction": "Choose the pendulum with the longer period.",
+      "expectedInteraction": { "type": "input", "correctValue": "long" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Short pendulum observed",
+      "eventType": "click",
+      "eventPayload": { "targetId": "short_pendulum" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "reading_text", "text": "Short pendulum: 10 swings in about 12 seconds" } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Long pendulum observed",
+      "eventType": "click",
+      "eventPayload": { "targetId": "long_pendulum" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "reading_text", "text": "Long pendulum: 10 swings in about 18 seconds" } },
+        { "type": "show_input", "payload": { "inputId": "period_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Correct period conclusion",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "period_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "period_input", "expectedValue": "long" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "reading_text", "text": "Correct: the longer pendulum takes more time per swing." } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    }
+  ]
+}

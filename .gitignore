@@ -1,0 +1,77 @@
+# ===========================
+# Dependencies
+# ===========================
+node_modules/
+.pnp
+.pnp.js
+
+# ===========================
+# Environment & Secrets — NEVER COMMIT THESE
+# ===========================
+.env
+.env.*
+!.env.example
+*.local
+
+# ===========================
+# Build Outputs
+# ===========================
+dist/
+dist-ssr/
+build/
+out/
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+err.log
+error*.log
+
+# ===========================
+# Uploads (user-generated content)
+# ===========================
+ophunzilaBackend/uploads/
+
+# ===========================
+# Large / Generated Files
+# ===========================
+*.zip
+src.zip
+bun.lock
+
+# ===========================
+# Editor & OS Files
+# ===========================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# ===========================
+# Replit-specific
+# ===========================
+.replit
+.replit_integration_files/
+replit.md
+replit_integrations/
+
+# ===========================
+# Test & Scratch
+# ===========================
+scratch/
+coverage/
+playwright-report/
+test-results/

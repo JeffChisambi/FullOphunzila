@@ -1,0 +1,135 @@
+You are working on an existing full-stack learning platform. The frontend has already been built using React, and now we need to implement a production-ready authentication system for the backend.
+
+Your task is to design and implement a secure, scalable authentication system using the following tech stack:
+
+TECH STACK:
+
+* Backend: Node.js + Express
+* Database: PostgreSQL
+* ORM/Query Builder: (Use Prisma or Sequelize — choose one and be consistent)
+* Authentication: JWT (JSON Web Tokens)
+* Password Hashing: bcrypt
+
+PROJECT CONTEXT:
+This platform is an online learning system targeting students, school dropouts, and adult learners preparing for MSCE exams. The system will scale to many users, so the authentication system must be robust and extensible.
+
+We have two user roles:
+
+* student
+* admin
+
+REQUIREMENTS:
+
+1. USER MODEL (DATABASE)
+   Design a PostgreSQL schema for users with the following fields:
+
+* id (UUID, primary key)
+* name
+* email (unique)
+* password (hashed)
+* role (enum: student, admin)
+* isVerified (boolean, default false)
+* createdAt
+* updatedAt
+
+2. AUTH FEATURES (MVP SCOPE ONLY)
+   Implement the following core features:
+
+* User Registration
+
+  * Endpoint: POST /auth/register
+  * Hash password using bcrypt
+  * Default role = student
+  * Prevent duplicate emails
+
+* User Login
+
+  * Endpoint: POST /auth/login
+  * Validate credentials
+  * Return JWT token (access token)
+
+* Get Current User
+
+  * Endpoint: GET /users/me
+  * Protected route
+  * Returns authenticated user data
+
+3. JWT IMPLEMENTATION
+
+* Use JWT for authentication
+* Include in payload:
+
+  * userId
+  * role
+* Token should expire (e.g., 7 days)
+* Store secret securely using environment variables
+
+4. MIDDLEWARE
+   Create reusable middleware for:
+
+* Authentication (verify token)
+* Authorization (check role: admin vs student)
+
+Example:
+
+* protectRoute middleware
+* requireAdmin middleware
+
+5. SECURITY BEST PRACTICES
+
+* Hash passwords with bcrypt (salt rounds ≥ 10)
+* Never return password in API responses
+* Validate inputs (email format, password length)
+* Handle errors properly (no sensitive leaks)
+
+6. PROJECT STRUCTURE (CLEAN ARCHITECTURE)
+   Organize the backend using a clean structure:
+
+* /controllers
+* /routes
+* /models (or prisma schema)
+* /middleware
+* /services (optional but recommended)
+* /utils
+
+7. RESPONSE FORMAT
+   Ensure all API responses follow a consistent JSON structure:
+
+Success:
+{
+"success": true,
+"data": {...}
+}
+
+Error:
+{
+"success": false,
+"message": "Error message"
+}
+
+8. INTEGRATION WITH FRONTEND (IMPORTANT)
+
+* The React frontend will store the JWT (localStorage or cookies)
+* All protected requests will include:
+  Authorization: Bearer <token>
+
+9. OPTIONAL (IF EASY TO ADD)
+
+* Basic email verification flag (no email sending yet)
+* Logout endpoint (client-side token removal is enough for MVP)
+
+OUTPUT REQUIREMENTS:
+
+* Provide full implementation:
+
+  * Models/schema
+  * Controllers
+  * Routes
+  * Middleware
+* Include clear comments explaining key logic
+* Ensure code is clean, modular, and scalable
+
+GOAL:
+Deliver a solid authentication system that can scale with the platform and support future features like payments, AI tutor, and admin dashboards.
+
+Avoid overengineering, but do not make it overly simplistic.

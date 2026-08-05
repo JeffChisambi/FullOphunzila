@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .dark {
+    --background: 222 20% 10%;
+    --foreground: 220 10% 88%;
+
+    --card: 222 18% 13%;
+    --card-foreground: 220 10% 88%;
+
+    --popover: 222 18% 13%;
+    --popover-foreground: 220 10% 88%;
+
+    --primary: 160 55% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 15% 18%;
+    --secondary-foreground: 220 10% 80%;
+
+    --muted: 222 15% 18%;
+    --muted-foreground: 220 10% 52%;
+
+    --accent: 160 50% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 15% 21%;
+    --input: 222 15% 18%;
+    --ring: 160 55% 45%;
+
+    --sidebar-background: 222 20% 11%;
+    --sidebar-foreground: 220 10% 78%;
+    --sidebar-primary: 160 55% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 15% 16%;
+    --sidebar-accent-foreground: 220 10% 80%;
+    --sidebar-border: 222 15% 19%;
+    --sidebar-ring: 160 55% 45%;
+  }
+
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 160 63% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 60% 94%;
+    --secondary-foreground: 220 20% 14%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 160 55% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 160 63% 32%;
+
+    --radius: 0.75rem;
+
+    --hero-bg: 180 30% 95%;
+    --section-alt: 40 33% 97%;
+    --cta-bg: 220 20% 14%;
+    --cta-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 160 63% 32%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Ensure prose lists have markers */
+  .prose ul, .prose-sm ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+  }
+  .prose ol, .prose-sm ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+  }
+
+  /* Allow inline styles (colors, fonts) to work within prose */
+  .prose [style], .prose-sm [style] {
+    color: revert;
+  }
+
+  /* Standardize spacing for single line jumps */
+  .prose p, .prose-sm p, .prose div, .prose-sm div {
+    margin-top: 0.25em !important;
+    margin-bottom: 0.25em !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  /* Reserve scrollbar space permanently so the page never shifts when
+     a modal/sheet opens and the scrollbar is temporarily hidden. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  .clip-path-bubble-right {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  
+  .clip-path-bubble-left {
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+}
+
+/* Custom Brand Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: hsl(222 20% 12%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #16a064;
+  border-radius: 5px;
+  border: 2px solid #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #16a064;
+  border: 2px solid hsl(222 20% 12%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #128151;
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #16a064 #f1f5f9;
+}
+
+.dark * {
+  scrollbar-color: #16a064 hsl(222 20% 12%);
+}

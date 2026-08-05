@@ -1,0 +1,159 @@
+You are building the Lessons module for an existing learning platform backend.
+
+This module powers the actual learning experience.
+
+---
+
+TECH STACK:
+
+* Node.js + Express
+* PostgreSQL
+* Prisma ORM
+* JWT authentication
+
+---
+
+PROJECT CONTEXT:
+
+Lessons belong to subjects (courses).
+
+Each lesson must support multiple learning modes and structured progression.
+
+---
+
+1. DATABASE DESIGN
+
+LESSONS TABLE:
+
+* id (UUID)
+* title
+* description
+* courseId (FK → courses.id)
+* order (integer, controls sequence)
+* createdAt
+
+LESSON_CONTENT TABLE:
+
+* id
+* lessonId (FK)
+* type (enum: video, reading, audio)
+* contentUrl (for video/audio)
+* textContent (for reading)
+* createdAt
+
+---
+
+2. CORE FEATURES
+
+Each lesson must:
+
+* Support multiple learning modes:
+
+  * Video (YouTube or upload)
+  * Reading (text notes)
+  * Audio (optional)
+
+* Be ordered (Lesson 1 → Lesson 2 → Lesson 3)
+
+* Be fetched in sequence
+
+---
+
+3. API ENDPOINTS
+
+LESSONS:
+
+* GET /courses/:id/lessons
+  → Returns ordered lessons
+
+* GET /lessons/:id
+  → Returns lesson details + all content modes
+
+ADMIN:
+
+* POST /courses/:id/lessons
+* PUT /lessons/:id
+* DELETE /lessons/:id
+
+LESSON CONTENT:
+
+* POST /lessons/:id/content
+* GET /lessons/:id/content
+
+---
+
+4. RESPONSE STRUCTURE
+
+When fetching a lesson:
+
+Return:
+{
+lesson: {...},
+content: {
+video: {...},
+reading: {...},
+audio: {...}
+}
+}
+
+---
+
+5. FRONTEND SUPPORT
+
+Ensure API supports:
+
+* Switching between:
+
+  * Video
+  * Reading
+  * Audio
+
+* Loading lesson content dynamically
+
+---
+
+6. IMPORTANT: WHAT THIS MODULE DOES NOT HANDLE
+
+DO NOT implement:
+
+* Quiz scoring logic
+* Progress tracking
+* Unlocking next lesson
+
+These belong to a separate Progress/Attempts system.
+
+---
+
+7. AI TUTOR INTEGRATION (PREP ONLY)
+
+Prepare for AI tutor:
+
+* Ensure lesson content can be sent to AI
+* Provide endpoint:
+
+GET /lessons/:id/context
+
+Returns:
+
+* lesson text
+* summary
+* metadata
+
+---
+
+8. OUTPUT
+
+Provide:
+
+* Prisma schema
+* Controllers
+* Routes
+* Clean architecture
+
+---
+
+GOAL:
+
+Build a flexible lesson system that supports multiple learning styles and structured delivery, ready for integration with quizzes and AI tutor.
+
+Keep it modular and scalable.

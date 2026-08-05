@@ -1,0 +1,127 @@
+{
+  "id": "osmosis-potato-lab",
+  "title": "Osmosis in Potato Strips",
+  "subject": "Biology",
+  "difficulty": "intermediate",
+  "globalVariables": {
+    "best_solution": "water"
+  },
+  "assets": [
+    {
+      "id": "salt_solution",
+      "type": "interactive",
+      "url": "",
+      "width": 160,
+      "height": 90,
+      "initialTransform": { "x": 80, "y": 178, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#ecfeff", "stroke": "#0891b2", "cornerRadius": 20 }
+    },
+    {
+      "id": "water_solution",
+      "type": "interactive",
+      "url": "",
+      "width": 160,
+      "height": 90,
+      "initialTransform": { "x": 300, "y": 178, "scale": 1 },
+      "draggable": false,
+      "surface": { "fill": "#f0fdf4", "stroke": "#16a34a", "cornerRadius": 20 }
+    },
+    {
+      "id": "salt_label",
+      "type": "text",
+      "url": "",
+      "width": 140,
+      "height": 34,
+      "initialText": "Salt solution",
+      "initialTransform": { "x": 90, "y": 205, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#155e75", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "water_label",
+      "type": "text",
+      "url": "",
+      "width": 140,
+      "height": 34,
+      "initialText": "Pure water",
+      "initialTransform": { "x": 310, "y": 205, "scale": 1 },
+      "textConfig": { "fontSize": 16, "fill": "#166534", "align": "center", "fontStyle": "bold" }
+    },
+    {
+      "id": "observation_text",
+      "type": "text",
+      "url": "",
+      "width": 360,
+      "height": 90,
+      "initialText": "Choose a solution to review what happens to the potato strip.",
+      "initialTransform": { "x": 120, "y": 86, "scale": 1 },
+      "textConfig": { "fontSize": 18, "fill": "#1f2937", "align": "center", "fontStyle": "bold" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "osmosis_input",
+      "type": "multiple_choice",
+      "label": "In which solution would the potato strip gain water?",
+      "choices": [
+        { "id": "salt", "label": "Salt solution" },
+        { "id": "water", "label": "Pure water" }
+      ],
+      "validation": { "requiredValue": "water" },
+      "feedback": { "hint": "Water moves from a region of higher water potential into the potato cells.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Compare the environments",
+      "description": "Observe both solution options.",
+      "instruction": "Click a solution card to compare the effect on the potato strip.",
+      "expectedInteraction": { "type": "action" }
+    },
+    {
+      "id": "step_2",
+      "title": "Draw a conclusion",
+      "description": "Use osmosis to decide where the strip gains water.",
+      "instruction": "Choose the solution where the potato strip gains water.",
+      "expectedInteraction": { "type": "input", "correctValue": "water" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Salt observation",
+      "eventType": "click",
+      "eventPayload": { "targetId": "salt_solution" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "observation_text", "text": "Salt solution: the potato loses water and becomes limp." } }
+      ]
+    },
+    {
+      "id": "rule_2",
+      "name": "Water observation",
+      "eventType": "click",
+      "eventPayload": { "targetId": "water_solution" },
+      "conditions": [],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "observation_text", "text": "Pure water: the potato gains water and becomes firm." } },
+        { "type": "show_input", "payload": { "inputId": "osmosis_input" } },
+        { "type": "complete_step", "payload": { "stepId": "step_1" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Correct osmosis answer",
+      "eventType": "input_submit",
+      "eventPayload": { "inputId": "osmosis_input" },
+      "conditions": [
+        { "type": "input_equals", "payload": { "inputId": "osmosis_input", "expectedValue": "water" } }
+      ],
+      "actions": [
+        { "type": "update_text", "payload": { "targetId": "observation_text", "text": "Correct: in pure water, the potato cells gain water by osmosis." } },
+        { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    }
+  ]
+}

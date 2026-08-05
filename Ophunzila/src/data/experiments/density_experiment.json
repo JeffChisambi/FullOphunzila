@@ -1,0 +1,176 @@
+{
+  "id": "density-irregular-object",
+  "title": "Density of an Irregular Object",
+  "subject": "Physics",
+  "difficulty": "intermediate",
+  "globalVariables": {
+    "rock_mass": 169,
+    "initial_volume": 100,
+    "final_volume": 120
+  },
+  "assets": [
+    {
+      "id": "beaker_1",
+      "type": "static",
+      "url": "/assets/experiments/density/beaker.svg",
+      "width": 200,
+      "height": 250,
+      "initialTransform": { "x": 500, "y": 150, "scale": 1 },
+      "draggable": false,
+      "hitbox": { "offsetX": 40, "offsetY": 20, "width": 120, "height": 200 }
+    },
+    {
+      "id": "water_1",
+      "type": "static",
+      "url": "/assets/experiments/density/water.svg",
+      "width": 120,
+      "height": 200,
+      "initialHeight": 100,
+      "initialTransform": { "x": 540, "y": 190, "scale": 1 },
+      "defaultVisibility": true,
+      "tags": ["liquid"]
+    },
+    {
+      "id": "scale_1",
+      "type": "static",
+      "url": "/assets/experiments/density/digital_scale.svg",
+      "width": 300,
+      "height": 150,
+      "initialTransform": { "x": 100, "y": 350, "scale": 1 },
+      "draggable": false,
+      "hitbox": { "offsetX": 50, "offsetY": 20, "width": 200, "height": 60 }
+    },
+    {
+      "id": "scale_reading",
+      "type": "text",
+      "url": "",
+      "width": 100,
+      "height": 40,
+      "initialText": "0.00g",
+      "initialTransform": { "x": 200, "y": 450, "scale": 1 },
+      "textConfig": {
+         "fontSize": 20,
+         "fontFamily": "monospace",
+         "fill": "#38bdf8",
+         "align": "center",
+         "fontStyle": "bold"
+      }
+    },
+    {
+      "id": "rock_1",
+      "type": "static",
+      "url": "/assets/experiments/density/rock.svg",
+      "width": 120,
+      "height": 100,
+      "initialTransform": { "x": 50, "y": 50, "scale": 1 },
+      "draggable": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "density_input",
+      "type": "number",
+      "label": "Calculate the density (ρ = m/V) in kg/L:",
+      "validation": { "requiredValue": "1.69", "tolerance": 0.01, "unit": "kg/L" },
+      "feedback": { "hint": "Mass is 169g. Displacement (V2-V1) is 20mL. 1g/mL = 1kg/L.", "retryAllowed": true }
+    }
+  ],
+  "steps": [
+    { 
+      "id": "step_1", 
+      "title": "Select Object", 
+      "description": "Click on the irregular object (the rock) to begin the process.",
+      "instruction": "Click the rock to select it.",
+      "expectedInteraction": { "type": "action" }
+    },
+    { 
+      "id": "step_2", 
+      "title": "Measure Mass", 
+      "description": "Drag the rock onto the digital scale to determine its mass in grams.",
+      "instruction": "Drag the rock onto the scale.",
+      "expectedInteraction": { "type": "action" },
+      "aiHintContext": "Move the rock to the blue plate on the scale."
+    },
+    { 
+      "id": "step_3", 
+      "title": "Initial Volume", 
+      "description": "Observe the beaker. The initial water level (V1) is at 100 mL.",
+      "instruction": "Observe the initial water level (100mL). Click Continue when ready.",
+      "expectedInteraction": { "type": "wait" }
+    },
+    { 
+      "id": "step_4", 
+      "title": "Submerge Object", 
+      "description": "Drag the rock into the beaker to submerge it in water.",
+      "instruction": "Drag the rock into the beaker.",
+      "expectedInteraction": { "type": "action" }
+    },
+    { 
+      "id": "step_5", 
+      "title": "Displacement", 
+      "description": "The water level has risen to 120mL. The displacement is 20mL.",
+      "instruction": "Observe the displacement (20mL). Click Continue to calculate density.",
+      "expectedInteraction": { "type": "wait" }
+    },
+    { 
+      "id": "step_6", 
+      "title": "Final Calculation", 
+      "description": "Calculate the density and enter the value below.",
+      "instruction": "Calculate ρ = m/V and enter the result.",
+      "expectedInteraction": { "type": "input", "correctValue": "1.69" }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_1",
+      "name": "Object Selected",
+      "eventType": "click",
+      "eventPayload": { "targetId": "rock_1" },
+      "conditions": [],
+      "actions": [{ "type": "complete_step", "payload": { "stepId": "step_1" } }]
+    },
+    {
+      "id": "rule_2",
+      "name": "Measure Mass",
+      "eventType": "drag_end",
+      "eventPayload": { "targetId": "rock_1" },
+      "conditions": [{ "type": "overlap", "payload": { "targetId": "scale_1" } }],
+      "actions": [
+         { "type": "update_text", "payload": { "targetId": "scale_reading", "text": "169.00g" } },
+         { "type": "complete_step", "payload": { "stepId": "step_2" } }
+      ]
+    },
+    {
+      "id": "rule_3",
+      "name": "Submerge Rock",
+      "eventType": "drag_end",
+      "eventPayload": { "targetId": "rock_1" },
+      "conditions": [
+        { "type": "overlap", "payload": { "targetId": "beaker_1" } }
+      ],
+      "actions": [
+        { "type": "move", "payload": { "targetId": "rock_1", "x": 550, "y": 280 } },
+        { "type": "animate", "payload": { 
+            "animation": { 
+               "targetId": "water_1", 
+               "duration": 1, 
+               "easing": "ease-in-out", 
+               "properties": { "height": 120 } 
+            } 
+        }},
+        { "type": "complete_step", "payload": { "stepId": "step_4" } },
+        { "type": "show_input", "payload": { "inputId": "density_input" } }
+      ]
+    },
+    {
+       "id": "rule_4",
+       "name": "Final Submit",
+       "eventType": "input_submit",
+       "eventPayload": { "inputId": "density_input" },
+       "conditions": [{ "type": "input_equals", "payload": { "expectedValue": "1.69" } }],
+       "actions": [
+          { "type": "complete_step", "payload": { "stepId": "step_6" } }
+       ]
+    }
+  ]
+}

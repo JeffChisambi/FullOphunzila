@@ -1,0 +1,271 @@
+You are updating an existing **Admin Dashboard (React + TypeScript + Tailwind + Node/Express/PostgreSQL backend)** to implement an advanced **Lesson Authoring System**.
+
+This is a critical feature. The platform will be used by **millions of Malawian learners**, including beginners and non-traditional students. The design must prioritize **clarity, structure, accessibility, and engagement**.
+
+---
+
+## 🎯 OBJECTIVE
+
+Transform the current lesson system into a **hierarchical, structured content builder**:
+
+* Lessons → Topics → Subtopics → Explanations (with media)
+
+Admins must be able to create **deeply structured lessons**, and students must experience content in a **guided, interactive, and accessible way**.
+
+---
+
+## 🧱 CONTENT HIERARCHY
+
+### Structure:
+
+Lesson
+├── Topic
+│     ├── Subtopic
+│           ├── Explanation Block(s)
+│           │       ├── Text
+│           │       ├── Images (optional)
+│           │       ├── Image Type (2D / Real / 3D)
+│           │       ├── Optional Video Segment
+│           │       │       ├── Video Source (YouTube / Upload)
+│           │       │       ├── Video Title
+│           │       │       ├── Description (optional)
+│           │       │       ├── Timestamp Linking (optional, tied to explanation)
+│           │       │       ├── Learning Mode Toggle (Text / Video / Both)
+
+---
+
+## 🛠️ ADMIN UI — LESSON BUILDER
+
+### 1. Lesson Editor Page
+
+When admin selects a lesson:
+
+* Show a **split layout**:
+
+  * Left: Content structure (tree view)
+  * Right: Editor panel
+
+---
+
+### 2. Topic Management
+
+* Add / Edit / Delete Topics
+* Drag-and-drop to reorder topics
+* Display topics as collapsible sections
+
+---
+
+### 3. Subtopic Management
+
+Inside each topic:
+
+* Add / Edit / Delete Subtopics
+* Drag-and-drop ordering
+* Nested visually under topics
+
+---
+
+### 4. Explanation Blocks (Core Feature)
+
+Each subtopic contains **multiple explanation blocks**
+
+Each block includes:
+
+#### 📝 Text Content
+
+* Rich text editor (simple, clean)
+* Support:
+
+  * Paragraphs
+  * Bullet points
+  * Headings
+
+---
+
+#### 🖼️ Image Upload
+
+Admins can attach images per explanation block.
+
+Each image must include:
+
+* Image file upload
+* Image type selector:
+
+  * 2D (diagrams, illustrations)
+  * Real (photographs)
+  * 3D (simulations, renders)
+
+Display image previews inside the editor.
+
+---
+
+### 5. UX REQUIREMENTS (ADMIN)
+
+* Smooth drag-and-drop hierarchy
+* Clear indentation for topics/subtopics
+* Auto-save or save button
+* Validation:
+
+  * Cannot publish lesson without at least 1 topic, subtopic, and explanation
+
+---
+
+## 🎓 STUDENT EXPERIENCE (VERY IMPORTANT)
+
+This is where your product becomes unique.
+
+---
+
+### 1. Structured Lesson View
+
+Display:
+
+* Lesson Title
+* Topics → Subtopics → Content
+
+Navigation:
+
+* Sidebar or collapsible navigation of topics
+* Highlight current section
+
+---
+
+### 2. TYPEWRITER TEXT EFFECT
+
+Instead of showing content instantly:
+
+* Text must appear with a **typewriter animation**
+* Speed should feel natural (not too fast, not too slow)
+* Allow user to:
+
+  * Skip animation
+  * Pause/play
+
+---
+
+### 3. VOICE ASSIST (CRITICAL FEATURE)
+
+Each explanation block must include a **voice playback button**
+
+#### Features:
+
+* 🔊 “Read Aloud” button beside text
+* Language toggle:
+
+  * English
+  * Chichewa
+
+---
+
+### Voice Behavior:
+
+* Text-to-Speech (TTS)
+* Natural, human-like pacing
+* Sync with text (highlight words optionally)
+
+---
+
+### 4. IMAGE DISPLAY (SMART RENDERING)
+
+* Images displayed inline with explanations
+* Visually distinguish types:
+
+  * 2D → clean diagrams
+  * Real → photographic styling
+  * 3D → highlighted with subtle glow or tag
+
+---
+
+### 5. LEARNING FLOW
+
+* Student progresses:
+  Topic → Subtopic → Explanation blocks
+* Smooth scrolling or step-based navigation
+
+---
+
+## 🔌 API REQUIREMENTS
+
+Update backend APIs to support:
+
+---
+
+### Topics
+
+* `POST /topics`
+* `GET /topics?lessonId=`
+* `PUT /topics/:id`
+* `DELETE /topics/:id`
+
+---
+
+### Subtopics
+
+* `POST /subtopics`
+* `GET /subtopics?topicId=`
+* `PUT /subtopics/:id`
+* `DELETE /subtopics/:id`
+
+---
+
+### Explanation Blocks
+
+* `POST /explanations`
+* `GET /explanations?subtopicId=`
+* `PUT /explanations/:id`
+* `DELETE /explanations/:id`
+
+Fields:
+
+```
+{
+  text: string,
+  images: [
+    {
+      url: string,
+      type: "2D" | "REAL" | "3D"
+    }
+  ]
+}
+```
+
+---
+
+## ⚙️ PERFORMANCE CONSIDERATIONS
+
+* Lazy load content (important for large lessons)
+* Optimize images
+* Cache lesson structure
+
+---
+
+## 🎨 DESIGN PRINCIPLES
+
+* Clean and minimal
+* Highly readable (large text, spacing)
+* Beginner-friendly
+* Mobile responsive
+* Accessible for low-literacy users
+
+---
+
+## 🚀 OUTPUT REQUIREMENTS
+
+* Fully working Admin Lesson Builder UI
+* Fully working Student Lesson Viewer
+* Integrated APIs for topics, subtopics, explanations
+* Typewriter animation implemented
+* Voice assist (English + Chichewa)
+* Clean, modular, production-ready code
+
+---
+
+## 🌍 FINAL GOAL
+
+Create a learning experience where:
+
+* Admins can build **deep, structured lessons easily**
+* Students can learn in a **guided, interactive, and accessible way**
+* Even low-literacy users can understand through **audio + visuals + structured flow**
+
+This system must feel like a **next-generation digital classroom**, not just a content page.
