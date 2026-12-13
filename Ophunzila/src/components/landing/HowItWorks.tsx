@@ -1,79 +1,103 @@
-import SubjectIcon from "@/assets/customIcons/SubjectIcon";
-import VideosNotesIcon from "@/assets/customIcons/VideosNotesIcon";
-import AITutorIcon from "@/assets/customIcons/AITutorIcon";
-import QuizzesProgressIcon from "@/assets/customIcons/QuizzesProgressIcon";
-import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
-import SplitText from "@/components/reactbits/SplitText";
-import BlurText from "@/components/reactbits/BlurText";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal, SectionHeading } from "./ui";
+import learnerPlanning from "@/assets/landing/learner-planning.jpg";
+import mentorSession from "@/assets/landing/mentor-session.jpg";
+import learnerBuilding from "@/assets/landing/learner-building.jpg";
+import learnerNight from "@/assets/landing/learner-night.jpg";
 
 const steps = [
   {
-    Icon: SubjectIcon,
-    title: "Choose a Subject",
-    desc: "Pick from MSCE-aligned courses like Mathematics, English, Biology, and more.",
+    n: "01",
+    phase: "Week 0",
+    title: "Pick your subject",
+    body: "Take the three-minute placement quiz or browse every MSCE subject. We suggest a starting point that fits the form you're in and the time you actually have.",
+    image: learnerPlanning,
+    alt: "A learner writing a weekly study plan in a notebook",
   },
   {
-    Icon: VideosNotesIcon,
-    title: "Learn with Videos & Notes",
-    desc: "Watch simple YouTube lessons and read easy-to-understand notes.",
+    n: "02",
+    phase: "Weeks 1–10",
+    title: "Learn a little, every week",
+    body: "Short lessons, worked notes and a quiz after each topic. The AI tutor explains anything that didn't land — in English or Chichewa, at whatever hour you study.",
+    image: learnerNight,
+    alt: "A student studying at night by lamplight",
   },
   {
-    Icon: AITutorIcon,
-    title: "Ask the AI Tutor",
-    desc: "Stuck? Ask questions and get explanations in English or Chichewa.",
+    n: "03",
+    phase: "Practice phase",
+    title: "Sit real past papers",
+    body: "Timed papers from previous MSCE sittings, marked instantly against the scheme, so you know exactly which topics are still costing you marks.",
+    image: learnerBuilding,
+    alt: "A learner working through a project at a desk",
   },
   {
-    Icon: QuizzesProgressIcon,
-    title: "Take Quizzes & Track Progress",
-    desc: "Test your understanding and see how you improve over time.",
+    n: "04",
+    phase: "Exam day",
+    title: "Write it for real",
+    body: "Walk into an accredited, supervised exam centre with your revision behind you. Same paper, same standard — and a certificate employers recognise.",
+    image: mentorSession,
+    alt: "A tutor guiding a learner through an online session",
   },
 ];
 
+/**
+ * "Four simple steps" — the reference's signature 2-column image grid
+ * with numbered step labels, but telling Ophunzila's story.
+ */
 const HowItWorks = () => (
-  <section className="relative py-20 overflow-hidden" id="how-it-works" style={{ background: "#d4f0e2" }}>
-    {/* Blob — top-left */}
-    <svg aria-hidden="true" className="absolute -top-14 -left-16 w-[200px] h-[180px] opacity-40 pointer-events-none" viewBox="0 0 200 180" fill="none">
-      <ellipse cx="100" cy="90" rx="100" ry="90" fill="#a8dfc0" />
-    </svg>
-    {/* Dot cluster — bottom-right */}
-    <svg aria-hidden="true" className="absolute bottom-12 right-16 w-[56px] h-[56px] opacity-50 pointer-events-none" viewBox="0 0 56 56" fill="none">
-      <circle cx="10" cy="28" r="6.5" fill="#7ecba0" />
-      <circle cx="32" cy="12" r="5" fill="#7ecba0" />
-      <circle cx="48" cy="42" r="4" fill="#7ecba0" />
-    </svg>
-    {/* Tiny dot — mid */}
-    <svg aria-hidden="true" className="absolute top-10 right-[40%] w-[9px] h-[9px] opacity-50 pointer-events-none" viewBox="0 0 9 9" fill="none">
-      <circle cx="4.5" cy="4.5" r="4.5" fill="#7ecba0" />
-    </svg>
+  <section
+    id="how-it-works"
+    className="relative scroll-mt-20 overflow-hidden border-y border-[var(--line)] bg-[var(--paper-soft)] px-5 py-20 sm:px-8 sm:py-24"
+  >
+    <div className="mx-auto w-full max-w-[1240px]">
+      <SectionHeading
+        index="04"
+        eyebrow="How it works"
+        title={
+          <>
+            Four simple
+            <br />
+            steps to <span className="text-[var(--moss)]">pass.</span>
+          </>
+        }
+        lede="No endless video library. A clear weekly rhythm you can keep next to a job, a family, or both."
+      />
 
-    <div className="container space-y-12">
-      <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          <SplitText text="Simple Steps to Start Learning" />
-        </h2>
-        <p className="text-muted-foreground max-w-xl mx-auto">
-          <BlurText text="Get started in minutes — no complicated setup required." delay={0.2} stagger={0.03} />
-        </p>
-      </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2">
         {steps.map((s, i) => (
-          <AnimatedContent key={s.title} distance={45} delay={i * 0.12}>
-            <SpotlightCard
-              className="relative glass glass-hover rounded-2xl p-6 group h-full"
-              innerClassName="flex flex-col items-center text-center"
-            >
-              <span className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold z-20 shadow-md">
-                {i + 1}
-              </span>
-              {/* Custom icon illustration */}
-              <div className="w-24 h-24 mb-5 mt-1 group-hover:scale-105 transition-transform duration-300 shrink-0">
-                <s.Icon glow />
+          <Reveal key={s.n} delay={i * 0.06}>
+            <article className="group flex h-full flex-col">
+              <div className="flex items-center justify-between border-t border-[var(--line)] pt-4">
+                <span className="oph-mono flex items-center gap-2 text-[var(--ink)]">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--ink)] text-[0.5625rem] text-[var(--paper)]">
+                    {s.n}
+                  </span>
+                  {s.phase}
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 text-[var(--muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--ink)]"
+                  strokeWidth={1.75}
+                />
               </div>
-              <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-            </SpotlightCard>
-          </AnimatedContent>
+
+              <div className="oph-media oph-zoom mt-4 aspect-[16/10] overflow-hidden rounded-[1.1rem]">
+                <img
+                  src={s.image}
+                  alt={s.alt}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <h3 className="oph-display mt-5 text-[1.9rem] leading-none text-[var(--ink)]">
+                {s.title}
+              </h3>
+              <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[var(--ink-soft)]">
+                {s.body}
+              </p>
+            </article>
+          </Reveal>
         ))}
       </div>
     </div>

@@ -1,143 +1,198 @@
-import { MessageCircle } from "lucide-react";
-import TranslateLessonsIcon from "@/assets/customIcons/TranslateLessonsIcon";
-import AnswerAnytimeIcon from "@/assets/customIcons/AnswerAnytimeIcon";
-import GiveExamplesIcon from "@/assets/customIcons/GiveExamplesIcon";
-import AITutorIcon from "@/assets/customIcons/AITutorIcon";
-import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import SplitText from "@/components/reactbits/SplitText";
-import { AI_TUTOR_3D } from "@/assets/generated/heroAssets";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Languages, Repeat2, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Reveal, SectionHeading } from "./ui";
+import { cn } from "@/lib/utils";
 
-const features = [
-  { icon: TranslateLessonsIcon, text: "Translate lessons into simple language" },
-  { icon: AnswerAnytimeIcon,    text: "Answer your questions anytime" },
-  { icon: GiveExamplesIcon,     text: "Give examples until you understand" },
+type Turn = {
+  q: string;
+  a: string;
+  chip: string;
+};
+
+const turns: Turn[] = [
+  {
+    chip: "Biology · Photosynthesis",
+    q: "Can you explain photosynthesis in Chichewa?",
+    a: "Eya! Mu photosynthesis, chomera chimatenga kuwala kwa dzuwa, madzi ndi mpweya wa carbon dioxide, ndipo chimapanga shuga ndi oxygen. Ndiko kuti chomera chimapanga chakudya chake chokha.",
+  },
+  {
+    chip: "Mathematics · Quadratics",
+    q: "Why do we use the quadratic formula?",
+    a: "Because factorising only works when the numbers are friendly. The formula x = (−b ± √(b² − 4ac)) / 2a solves every quadratic — even the ones that don't factorise neatly. Want to try one together?",
+  },
+  {
+    chip: "Physical Science · Circuits",
+    q: "I don't get why adding resistors in parallel lowers resistance.",
+    a: "Think of parallel paths as extra lanes on a road. More lanes means traffic (current) moves more easily, so the total resistance drops. That's why 1/R_total = 1/R₁ + 1/R₂.",
+  },
 ];
 
-const AIFeature = () => (
-  <section className="relative py-20 overflow-hidden" style={{ background: "#d4f0e2" }}>
-    {/* Blob — bottom-left */}
-    <svg aria-hidden="true" className="absolute -bottom-20 -left-20 w-[260px] h-[240px] opacity-40 pointer-events-none" viewBox="0 0 260 240" fill="none">
-      <ellipse cx="130" cy="120" rx="130" ry="120" fill="#a8dfc0" />
-    </svg>
-    {/* Small blob — top-right */}
-    <svg aria-hidden="true" className="absolute top-0 -right-10 w-[140px] h-[130px] opacity-35 pointer-events-none" viewBox="0 0 140 130" fill="none">
-      <ellipse cx="70" cy="65" rx="70" ry="65" fill="#b6e4c8" />
-    </svg>
-    {/* Dot — upper-left */}
-    <svg aria-hidden="true" className="absolute top-14 left-[35%] w-[11px] h-[11px] opacity-60 pointer-events-none" viewBox="0 0 11 11" fill="none">
-      <circle cx="5.5" cy="5.5" r="5.5" fill="#7ecba0" />
-    </svg>
+const abilities = [
+  {
+    icon: Languages,
+    title: "Explains in Chichewa or English",
+    body: "Ask for any topic in the language you think in. Switch mid-conversation, no penalty.",
+  },
+  {
+    icon: Repeat2,
+    title: "Repeats until it lands",
+    body: "Same idea, new angle — a diagram, an analogy, a worked example. It won't give up before you do.",
+  },
+  {
+    icon: Sparkles,
+    title: "Knows the syllabus, not the internet",
+    body: "Answers stay inside the MSCE syllabus, so you never revise a topic the exam doesn't test.",
+  },
+];
 
-    <div className="container grid lg:grid-cols-2 gap-12 items-center">
-      {/* Left: copy + feature list */}
-      <div className="space-y-6">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          <SplitText text="A Tutor That Never Gets Tired" />
-        </h2>
-        <p className="text-muted-foreground text-lg">Our AI assistant helps you:</p>
-        <ul className="space-y-4">
-          {/* First item uses the custom AITutorIcon inline */}
-          <AnimatedContent direction="horizontal" reverse distance={30}>
-            <li className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <div className="w-7 h-7">
-                  <AITutorIcon glow={false} />
-                </div>
-              </div>
-              <span className="text-foreground">Explain difficult topics step-by-step</span>
-            </li>
-          </AnimatedContent>
-          {features.map((f, i) => (
-            <AnimatedContent key={f.text} direction="horizontal" reverse distance={30} delay={(i + 1) * 0.1}>
-              <li className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <div className="w-7 h-7">
-                    <f.icon glow={false} />
+/**
+ * Dark showcase for the AI tutor. Includes a small interactive chat
+ * demo driven by three sample questions.
+ */
+const AIFeature = () => {
+  const [active, setActive] = useState(0);
+  const turn = turns[active];
+
+  return (
+    <section className="oph-dark-section relative overflow-hidden px-5 py-20 sm:px-8 sm:py-24">
+      <div className="oph-dotted pointer-events-none absolute inset-0 opacity-[0.14]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-1/4 h-[26rem] w-[26rem] rounded-full opacity-[0.16] blur-[90px]"
+        style={{ background: "radial-gradient(circle, #1dbb8d 0%, transparent 70%)" }}
+      />
+
+      <div className="relative mx-auto w-full max-w-[1240px]">
+        <SectionHeading
+          index="05"
+          eyebrow="AI tutor"
+          tone="light"
+          title={
+            <>
+              A tutor that
+              <br />
+              never gets <span className="text-[var(--lime)]">tired.</span>
+            </>
+          }
+          lede="Stuck at 10pm with a chapter nobody explained properly? Ask. It answers in your language, at your level, as many times as you need."
+        />
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Chat demo */}
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[1.5rem] border border-[rgba(243,239,230,0.16)] bg-[rgba(243,239,230,0.04)]">
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-[rgba(243,239,230,0.14)] px-5 py-4">
+                <div className="flex items-center gap-3">
+                  <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[var(--leaf)] text-[var(--forest-deep)]">
+                    <Sparkles className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--paper)]">Ophunzila AI</p>
+                    <p className="oph-mono !text-[0.5625rem] text-[rgba(243,239,230,0.5)]">
+                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--leaf)] align-middle" />
+                      Online · English / Chichewa
+                    </p>
                   </div>
                 </div>
-                <span className="text-foreground">{f.text}</span>
-              </li>
-            </AnimatedContent>
-          ))}
-        </ul>
-        <p className="text-sm font-medium text-accent">👉 It's like having a teacher with you 24/7.</p>
-      </div>
+                <span className="oph-mono hidden text-[rgba(243,239,230,0.4)] sm:inline">
+                  Demo
+                </span>
+              </div>
 
-      {/* Right: AI Tutor illustration + chat card */}
-      <AnimatedContent className="space-y-8" distance={45} delay={0.15}>
-        {/* Large 3D AI tutor render */}
-        <div className="flex justify-center">
-          <img
-            src={AI_TUTOR_3D}
-            alt="Friendly 3D AI tutor assistant"
-            className="h-44 md:h-52 w-auto object-contain render-fade drop-shadow-2xl rb-float"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+              {/* Thread */}
+              <div className="space-y-5 px-5 py-6 sm:px-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={active}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-5"
+                  >
+                    <div className="flex justify-end">
+                      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[rgba(243,239,230,0.1)] px-4 py-3 text-sm leading-relaxed text-[var(--paper)]">
+                        {turn.q}
+                      </div>
+                    </div>
 
-        {/* Chat demo card */}
-        <div className="glass-strong rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
-          {/* Subtle background glow */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16" />
+                    <div className="flex gap-3">
+                      <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--leaf)] text-[var(--forest-deep)]">
+                        <Sparkles className="h-3.5 w-3.5" strokeWidth={2.1} />
+                      </span>
+                      <div className="max-w-[88%] rounded-2xl rounded-tl-md border border-[rgba(243,239,230,0.14)] bg-[rgba(243,239,230,0.06)] px-4 py-3 text-sm leading-relaxed text-[rgba(243,239,230,0.85)]">
+                        {turn.a}
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-          <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-2">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-primary shadow-inner flex items-center justify-center shrink-0">
-                <div className="w-7 h-7">
-                  <AITutorIcon glow={false} />
+              {/* Question switchers */}
+              <div className="border-t border-[rgba(243,239,230,0.14)] px-5 py-4 sm:px-6">
+                <p className="oph-mono mb-3 text-[rgba(243,239,230,0.4)]">Try a question</p>
+                <div className="flex flex-wrap gap-2">
+                  {turns.map((t, i) => (
+                    <button
+                      key={t.chip}
+                      type="button"
+                      onClick={() => setActive(i)}
+                      className={cn(
+                        "rounded-full border px-3 py-1.5 text-left text-[0.6875rem] font-medium transition-colors",
+                        i === active
+                          ? "border-[var(--leaf)] bg-[var(--leaf)] text-[var(--forest-deep)]"
+                          : "border-[rgba(243,239,230,0.22)] text-[rgba(243,239,230,0.68)] hover:border-[rgba(243,239,230,0.5)] hover:text-[var(--paper)]",
+                      )}
+                    >
+                      {t.chip}
+                    </button>
+                  ))}
                 </div>
               </div>
-              <div>
-                <p className="font-bold text-gray-900 leading-none">AI Tutor</p>
-                <p className="text-[10px] text-primary font-semibold uppercase tracking-wider mt-1">Online Now</p>
-              </div>
-            </div>
-            <div className="flex gap-1">
-              {[1, 2, 3].map(i => <div key={i} className="w-1 h-1 rounded-full bg-gray-300" />)}
             </div>
           </div>
 
-          <div className="space-y-6">
-            {/* Student Message */}
-            <div className="flex flex-col items-end gap-2">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">You</span>
-              </div>
-              <div className="bg-primary text-white px-5 py-3 rounded-2xl rounded-tr-none shadow-md max-w-[85%] relative group">
-                <p className="text-sm leading-relaxed">"Can you explain photosynthesis in Chichewa?"</p>
-                <div className="absolute top-0 -right-2 w-4 h-4 bg-primary clip-path-bubble-right" />
-              </div>
+          {/* Abilities */}
+          <div className="lg:col-span-5">
+            <ul className="border-t border-[rgba(243,239,230,0.16)]">
+              {abilities.map((a, i) => (
+                <Reveal key={a.title} delay={i * 0.06} y={18}>
+                  <li className="flex gap-4 border-b border-[rgba(243,239,230,0.16)] py-5">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[rgba(243,239,230,0.2)] text-[var(--lime)]">
+                      <a.icon className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold text-[var(--paper)]">{a.title}</h3>
+                      <p className="mt-1 text-[0.8125rem] leading-relaxed text-[rgba(243,239,230,0.6)]">
+                        {a.body}
+                      </p>
+                    </div>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link to="/signup" className="oph-btn oph-btn--accent">
+                Try the AI tutor
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+              <Link to="/ai-tutor" className="oph-btn oph-btn--ghost-light">
+                See it in action
+              </Link>
             </div>
 
-            {/* AI Tutor Response */}
-            <div className="flex flex-col items-start gap-2">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold text-primary uppercase tracking-tight">AI Tutor</span>
-              </div>
-              <div className="bg-white border border-gray-100 px-5 py-4 rounded-2xl rounded-tl-none shadow-sm max-w-[90%] relative">
-                <p className="text-sm text-gray-800 leading-relaxed">
-                  <span className="font-semibold text-primary block mb-1">Eya! Kaya:</span>
-                  Photosynthesis ndi njira imene zomera zimagwiritsa ntchito dzuwa kuti zipange chakudya. Zomera zimagwiritsa ntchito kuwala kwa dzuwa, madzi ndi mpweya wa carbon dioxide kuti zipange sugar ndi oxygen...
-                </p>
-                <div className="absolute top-0 -left-2 w-4 h-4 bg-white border-l border-t border-gray-100 clip-path-bubble-left" />
-              </div>
-            </div>
-          </div>
-
-          {/* Fake Input Area */}
-          <div className="pt-4 flex gap-3">
-            <div className="flex-1 bg-gray-50 border border-gray-100 rounded-full px-4 py-2 text-xs text-gray-400 flex items-center">
-              Type your question here...
-            </div>
-            <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
-              <MessageCircle size={16} />
-            </div>
+            <p className="oph-mono mt-5 text-[rgba(243,239,230,0.4)]">
+              Unlimited questions on every paid plan
+            </p>
           </div>
         </div>
-      </AnimatedContent>
-    </div>
-  </section>
-);
+      </div>
+    </section>
+  );
+};
 
 export default AIFeature;

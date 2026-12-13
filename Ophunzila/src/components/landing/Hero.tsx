@@ -1,412 +1,252 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Play, Sparkles, X, CheckCircle2, ChevronRight } from "lucide-react";
-import studentPointingImg from "@/assets/hero-student-pointing.png";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { Marquee, Reveal } from "./ui";
+import heroStudent from "@/assets/landing/hero-student.jpg";
+import learnerConfident from "@/assets/landing/learner-confident.jpg";
+import mentorSession from "@/assets/landing/mentor-session.jpg";
+
+const subjects = [
+  "Mathematics",
+  "Biology",
+  "Physical Science",
+  "English",
+  "Chichewa",
+  "Geography",
+  "History",
+  "Agriculture",
+  "Life Skills",
+  "Business Studies",
+  "Chemistry",
+  "Physics",
+];
+
+const stats = [
+  { value: "10", label: "subjects mapped across the full MSCE syllabus" },
+  { value: "800+", label: "Lessons, notes and worked examples" },
+  { value: "24/7", label: "AI tutor in English and Chichewa" },
+];
+
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const Hero = () => {
-  const [videoOpen, setVideoOpen] = useState(false);
-
-  const scrollToNext = () => {
-    const el = document.getElementById("how-it-works") || document.getElementById("pricing");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollBy({ top: window.innerHeight * 0.75, behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="relative overflow-hidden bg-[#faf8f5] text-[#0f3d2e] pt-8 pb-16 lg:pt-14 lg:pb-24 selection:bg-[#fed7aa] selection:text-[#0f3d2e]">
-      {/* ── Background Subtle Halftones & Decorative Floating Doodles ── */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-        {/* Soft pastel ambient background blobs */}
-        <div className="absolute top-10 left-8 w-72 h-72 rounded-full bg-emerald-100/40 blur-3xl" />
-        <div className="absolute top-1/3 right-10 w-96 h-96 rounded-full bg-orange-100/35 blur-3xl" />
-        <div className="absolute -bottom-10 left-1/3 w-80 h-80 rounded-full bg-amber-100/40 blur-3xl" />
-
-        {/* Small translucent decorative circles (matching screenshot) */}
-        <div className="absolute top-28 left-6 w-14 h-14 rounded-full bg-black/[0.03]" />
-        <div className="absolute top-16 left-48 w-10 h-10 rounded-full bg-black/[0.03]" />
-        <div className="absolute bottom-24 left-1/4 w-12 h-12 rounded-full bg-black/[0.03]" />
-
-        {/* Halftone / Dot matrix clusters on the right side behind the cards */}
-        <div className="absolute right-4 lg:right-16 top-20 opacity-30 hidden sm:grid grid-cols-4 gap-3.5">
-          {Array.from({ length: 16 }).map((_, i) => (
-            <span
-              key={`dot-top-${i}`}
-              className="w-3.5 h-3.5 rounded-full bg-[#134e3a]/30 transition-transform hover:scale-125"
-            />
-          ))}
+    <section className="relative overflow-hidden px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <div className="mx-auto w-full max-w-[1240px]">
+        {/* Meta row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+          <span className="oph-mono text-[var(--muted)]">[Online MSCE academy]</span>
+          <span className="oph-mono hidden text-[var(--muted)] sm:inline">
+            [Aligned to the Malawi MSCE syllabus]
+          </span>
+          <span className="oph-mono text-[var(--muted)]">[Est. Lilongwe]</span>
         </div>
 
-        <div className="absolute right-2 bottom-16 opacity-35 hidden md:grid grid-cols-5 gap-3">
-          {Array.from({ length: 20 }).map((_, i) => (
-            <span
-              key={`dot-bot-${i}`}
-              className="w-3 h-3 rounded-full bg-[#134e3a]/25"
-            />
-          ))}
-        </div>
-
-        {/* Top-left small green triangle doodle */}
-        <svg
-          className="absolute top-16 left-28 w-5 h-5 text-[#134e3a]/40 rotate-12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        >
-          <polygon points="12 4, 21 20, 3 20" />
-        </svg>
-
-        {/* Floating warm orange plus icon near center-top */}
-        <svg
-          className="absolute top-20 left-1/2 -translate-x-10 w-5 h-5 text-[#f97316]/70"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-
-        {/* Top-right curved swoosh doodle */}
-        <svg
-          className="absolute top-16 right-20 w-8 h-8 text-[#f59e0b]/60 hidden sm:block"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        >
-          <path d="M6 24 C14 18, 22 26, 26 8 M20 6 L26 8 L27 15" />
-        </svg>
-
-        {/* Bottom orange plus icon */}
-        <svg
-          className="absolute bottom-16 left-60 w-5 h-5 text-[#f97316]/70 hidden sm:block"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-
-        {/* Bottom swirl / squiggle doodle */}
-        <svg
-          className="absolute bottom-14 left-1/2 -translate-x-12 w-8 h-8 text-[#f59e0b]/70 hidden sm:block"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        >
-          <path d="M6 16 C8 10, 14 8, 18 12 C22 16, 26 14, 26 10" />
-        </svg>
-
-        {/* Bottom-right small teal triangle */}
-        <svg
-          className="absolute bottom-12 right-36 w-5 h-5 text-[#134e3a]/50 -rotate-45 hidden sm:block"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        >
-          <polygon points="12 4, 21 20, 3 20" />
-        </svg>
-      </div>
-
-      <div className="container relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center min-h-[580px]">
-          
-          {/* ═════════════════════════════════════════════════════════
-              LEFT COLUMN: Eyebrow + Headline with Dotted Box + CTAs
-             ═════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-6 space-y-6 lg:space-y-7 pt-4 lg:pt-0">
-            
-            {/* Pill Eyebrow Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-[#fff1e6] text-[#ea580c] border border-[#fed7aa]/60 shadow-xs">
-                Intuitive IT Solutions & MSCE Prep
-              </span>
-            </motion.div>
-
-            {/* Main Headline */}
+        <div className="grid gap-10 pt-8 lg:grid-cols-12 lg:gap-8 lg:pt-12">
+          {/* ── Left: headline ─────────────────────────────────── */}
+          <div className="lg:col-span-7">
             <motion.h1
-              className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[#0f3d2e] leading-[1.14]"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              className="oph-display text-[var(--ink)]"
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
             >
-              <span className="block">Best Solution And</span>
-              
-              {/* Highlighted Dotted Bounding Box with Figma handles & flower icon */}
-              <span className="relative inline-block my-1.5 sm:my-2">
-                
-                {/* 4-petal flower / blossom icon on top edge */}
-                <motion.span
-                  className="absolute -top-6 right-6 sm:right-10 flex items-center justify-center z-20 pointer-events-none"
-                  initial={{ scale: 0, rotate: -45 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: 0.5, type: "spring", stiffness: 260, damping: 15 }}
-                >
-                  <svg
-                    className="w-8 h-8 text-[#f59e0b] drop-shadow-sm"
-                    viewBox="0 0 32 32"
-                    fill="currentColor"
-                  >
-                    {/* 4 smooth floral petals matching design */}
-                    <ellipse cx="16" cy="8" rx="3.5" ry="5.5" />
-                    <ellipse cx="16" cy="24" rx="3.5" ry="5.5" />
-                    <ellipse cx="8" cy="16" rx="5.5" ry="3.5" />
-                    <ellipse cx="24" cy="16" rx="5.5" ry="3.5" />
-                    <circle cx="16" cy="16" r="2.8" fill="#ea580c" />
-                  </svg>
-                </motion.span>
-
-                {/* The Box itself */}
-                <span className="relative inline-flex items-center px-3.5 sm:px-5 py-1 sm:py-1.5 rounded-sm bg-[#fff2e8] border-2 border-dashed border-[#f97316]/70 shadow-xs">
-                  {/* Figma-style 4 corner anchor nodes */}
-                  <span className="absolute -top-1 -left-1 w-2 h-2 bg-[#f97316] border border-white" />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#f97316] border border-white" />
-                  <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-[#f97316] border border-white" />
-                  <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-[#f97316] border border-white" />
-                  
-                  {/* Middle anchor handles */}
-                  <span className="absolute top-1/2 -translate-y-1/2 -left-1 w-1.5 h-1.5 bg-[#f97316] border border-white" />
-                  <span className="absolute top-1/2 -translate-y-1/2 -right-1 w-1.5 h-1.5 bg-[#f97316] border border-white" />
-                  
-                  <span className="text-[#0f3d2e] font-extrabold tracking-tight">
-                    Grow Your Business
-                  </span>
+              <motion.span
+                className="block text-[clamp(3.1rem,8.2vw,6.6rem)]"
+                variants={{
+                  hidden: { opacity: 0, y: 26 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+                }}
+              >
+                Learn it.
+              </motion.span>
+              <motion.span
+                className="block text-[clamp(3.1rem,8.2vw,6.6rem)]"
+                variants={{
+                  hidden: { opacity: 0, y: 26 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+                }}
+              >
+                Understand it.
+              </motion.span>
+              <motion.span
+                className="flex flex-wrap items-baseline gap-x-4 text-[clamp(3.1rem,8.2vw,6.6rem)]"
+                variants={{
+                  hidden: { opacity: 0, y: 26 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+                }}
+              >
+                <span className="text-[var(--moss)]">Pass it.</span>
+                {/* inline portrait, editorial-style */}
+                <span className="relative inline-block h-[clamp(3.4rem,8vw,6rem)] w-[clamp(5rem,15vw,10.5rem)] overflow-hidden rounded-full align-middle">
+                  <img
+                    src={learnerConfident}
+                    alt="Ophunzila learner"
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                  />
                 </span>
-              </span>
-
-              <span className="block mt-1 sm:mt-1.5">Easier Than Ever</span>
+              </motion.span>
             </motion.h1>
 
-            {/* Subtitle / Paragraph */}
             <motion.p
-              className="text-[#4b5852] text-base sm:text-[1.05rem] leading-relaxed max-w-lg font-normal"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Structured lessons in English & Chichewa, interactive AI tutoring, and real past exam questions — everything you need to study smarter, master every topic, and pass your MSCE exams.
-            </motion.p>
-
-            {/* Action Buttons (Schedule A Call & Watch Videos) */}
-            <motion.div
-              className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2"
+              className="oph-copy mt-7 max-w-[46ch] text-[1.0625rem] sm:text-[1.125rem]"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.7, delay: 0.42, ease }}
             >
-              {/* Primary Call To Action Button (Dark Teal Pill) */}
+              Syllabus-aligned lessons, real exam practice and an AI tutor that
+              explains every step — in English or Chichewa. Built for learners
+              finishing school, repeating MSCE, or studying around a job.
+            </motion.p>
+
+            <motion.div
+              className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.54, ease }}
+            >
               <Link
                 to="/signup"
-                className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 rounded-full text-white text-sm sm:text-base font-semibold bg-[#134e3a] hover:bg-[#0c3929] shadow-md shadow-[#134e3a]/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+                className="oph-btn oph-btn--dark group h-12 px-6"
               >
-                Schedule A Call
+                Start free — no card
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                />
               </Link>
-
-              {/* Watch Videos Button */}
-              <button
-                type="button"
-                onClick={() => setVideoOpen(true)}
-                className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0f3d2e] hover:text-[#134e3a] transition-colors group cursor-pointer"
-              >
-                <span className="w-10 h-10 rounded-full bg-white border border-[#134e3a]/15 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-[#134e3a]/30 transition-all">
-                  <Play size={13} className="text-[#134e3a] fill-[#134e3a] translate-x-0.5" />
-                </span>
-                <span>Watch Videos</span>
-              </button>
+              <a href="#paths" className="oph-link self-start py-3 sm:self-auto">
+                See the subjects
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </a>
             </motion.div>
 
-            {/* Bottom Left: Scroll Down with Hand-drawn Doodle Arrow */}
             <motion.div
-              className="pt-6 sm:pt-10 flex flex-col items-start cursor-pointer group"
-              onClick={scrollToNext}
+              className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[var(--line)] pt-5"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
+              transition={{ duration: 0.7, delay: 0.7 }}
             >
-              <span className="text-xs font-semibold text-[#134e3a]/75 group-hover:text-[#134e3a] transition-colors tracking-wide">
-                Scroll Down
-              </span>
-              
-              {/* Playful looping down arrow doodle */}
-              <svg
-                className="w-6 h-11 text-[#134e3a]/70 group-hover:text-[#134e3a] transition-colors -ml-1 mt-0.5"
-                viewBox="0 0 24 44"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 2 C12 18, 4 22, 10 32 C12 35, 12 37, 12 40 M7 35 L12 41 L17 35" />
-              </svg>
+              <div className="flex items-center gap-2.5">
+                <div className="flex -space-x-2">
+                  {[mentorSession, learnerConfident, heroStudent].map((src, i) => (
+                    <img
+                      key={i}
+                      src={src}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-7 w-7 rounded-full border-2 border-[var(--paper)] object-cover"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+                <span className="text-[0.8125rem] text-[var(--muted)]">
+                  <strong className="font-semibold text-[var(--ink)]">Growing</strong> community of learners
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--leaf)]" />
+                <span className="text-[0.8125rem] text-[var(--muted)]">
+                  Built for MSCE learners across Malawi
+                </span>
+              </div>
             </motion.div>
-
           </div>
 
-          {/* ═════════════════════════════════════════════════════════
-              RIGHT COLUMN: Layered Geometric Shapes + Student Cutout
-             ═════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-6 relative flex justify-center items-center select-none pt-4 lg:pt-0">
-            
-            {/* The Stacked Geometric Artboard */}
-            <div className="relative w-full max-w-[460px] sm:max-w-[500px] h-[480px] sm:h-[540px] flex items-center justify-center">
+          {/* ── Right: portrait card ───────────────────────────── */}
+          <div className="lg:col-span-5">
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.25, ease }}
+            >
+              <figure className="relative">
+                <div className="oph-media relative aspect-[4/5] w-full rounded-[1.5rem] sm:aspect-[5/6]">
+                  <img
+                    src={heroStudent}
+                    alt="A Malawian student holding a laptop and notebook, ready to study"
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  {/* soft paper vignette */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(13,42,33,0.55)] via-transparent to-transparent" />
 
-              {/* 1. Behind Left: Soft Pastel Yellow Card */}
-              <motion.div
-                className="absolute left-4 sm:left-6 top-16 sm:top-20 w-44 sm:w-52 h-64 sm:h-72 rounded-[34px] sm:rounded-[38px] bg-[#fed7aa] -z-10 shadow-sm"
-                initial={{ opacity: 0, scale: 0.85, x: -20 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-              />
-
-              {/* 2. Top-Right: Warm Vibrant Coral/Orange Card */}
-              <motion.div
-                className="absolute right-4 sm:right-8 top-6 sm:top-8 w-44 sm:w-52 h-44 sm:h-52 rounded-[34px] sm:rounded-[38px] bg-[#f97316] -z-10 shadow-md"
-                initial={{ opacity: 0, scale: 0.85, y: -20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25 }}
-              />
-
-              {/* 3. Bottom-Right: Deep Malawian Forest Teal Card */}
-              <motion.div
-                className="absolute right-4 sm:right-8 bottom-4 sm:bottom-6 w-44 sm:w-52 h-48 sm:h-56 rounded-[34px] sm:rounded-[38px] bg-[#134e3a] -z-10 shadow-lg"
-                initial={{ opacity: 0, scale: 0.85, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
-              />
-
-              {/* 4. Signature Thick White Outline Ribbon Loop (over bottom card) */}
-              <motion.div
-                className="absolute right-10 sm:right-16 bottom-8 sm:bottom-12 w-40 sm:w-48 h-40 sm:h-48 rounded-[38px] sm:rounded-[44px] border-[12px] sm:border-[16px] border-white -z-5 pointer-events-none shadow-xs"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.35 }}
-              />
-
-              {/* 5. Excited Student Cutout (pointing thumb back to headline) */}
-              <motion.div
-                className="relative z-10 w-full h-full flex items-end justify-center pointer-events-none"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-              >
-                <img
-                  src={studentPointingImg}
-                  alt="Excited student pointing to Ophunzila learning solutions"
-                  className="w-auto h-[440px] sm:h-[500px] object-contain drop-shadow-xl"
-                  loading="eager"
-                  decoding="async"
-                />
-              </motion.div>
-
-              {/* Floating micro-badge: 85% Pass Rate */}
-              <motion.div
-                className="absolute -bottom-2 -left-2 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#134e3a]/10 shadow-lg flex items-center gap-3"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-              >
-                <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-[#134e3a]">
-                  <CheckCircle2 size={18} />
+                  {/* caption overlay */}
+                  <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="oph-mono text-[rgba(243,239,230,0.7)]">Currently studying</p>
+                      <p className="oph-display mt-1 text-[1.65rem] leading-none text-[var(--paper)]">
+                        Mathematics · Form 4
+                      </p>
+                    </div>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--paper)] text-[var(--ink)]">
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-[#0f3d2e] leading-tight">85% Pass Rate</p>
-                  <p className="text-[10px] text-muted-foreground">MSCE Examinations</p>
+
+                {/* floating progress chip */}
+                <div className="absolute -left-3 top-6 hidden rotate-[-3deg] rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 shadow-[0_18px_40px_-24px_rgba(23,35,28,0.6)] sm:block">
+                  <p className="oph-mono text-[var(--muted)]">Today</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
+                    3 lessons · 1 quiz
+                  </p>
                 </div>
-              </motion.div>
 
-              {/* Floating micro-badge: AI Study Tutor */}
-              <motion.div
-                className="absolute top-2 -left-3 sm:left-0 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#134e3a]/10 shadow-lg flex items-center gap-2"
-                initial={{ opacity: 0, y: -15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#16a064] animate-pulse" />
-                <span className="text-xs font-bold text-[#0f3d2e]">24/7 AI Tutor Ready</span>
-              </motion.div>
-
-            </div>
-
+                {/* rotating sticker */}
+                <div className="absolute -right-4 -top-5 hidden h-24 w-24 sm:block">
+                  <svg viewBox="0 0 100 100" className="oph-spin-slow h-full w-full">
+                    <defs>
+                      <path id="hero-sticker" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+                    </defs>
+                    <text className="fill-[var(--tangerine)] font-mono text-[9.4px] uppercase tracking-[0.24em]">
+                      <textPath href="#hero-sticker">
+                        Ophunzila · study smart ·
+                      </textPath>
+                    </text>
+                  </svg>
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span className="oph-display grid h-10 w-10 place-items-center rounded-full bg-[var(--forest)] text-[1.05rem] text-[var(--paper)]">
+                      O
+                    </span>
+                  </span>
+                </div>
+              </figure>
+            </motion.div>
           </div>
-
         </div>
+
+        {/* ── Stat strip ──────────────────────────────────────── */}
+        <Reveal delay={0.1}>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
+            {stats.map((s) => (
+              <div key={s.value} className="bg-[var(--paper)] px-6 py-6 sm:px-7">
+                <p className="oph-display text-[2.6rem] leading-none text-[var(--ink)]">
+                  {s.value}
+                </p>
+                <p className="mt-2 max-w-[24ch] text-[0.8125rem] leading-relaxed text-[var(--muted)]">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
 
-      {/* ── Watch Video Interactive Demo Modal ── */}
-      <AnimatePresence>
-        {videoOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setVideoOpen(false)}
-            />
-
-            {/* Modal Dialog */}
-            <motion.div
-              className="relative w-full max-w-2xl bg-white rounded-3xl p-6 shadow-2xl z-10 border border-[#134e3a]/10"
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            >
-              <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-3 h-3 rounded-full bg-[#134e3a]" />
-                  <h3 className="font-bold text-[#0f3d2e] text-lg">Ophunzila Platform Overview</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(false)}
-                  className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors cursor-pointer"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-
-              {/* Video Player / Interactive Preview */}
-              <div className="mt-4 aspect-video rounded-2xl bg-[#0f3d2e] overflow-hidden flex flex-col items-center justify-center relative text-white p-6 text-center">
-                <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mb-3">
-                  <Play size={28} className="translate-x-0.5 fill-white" />
-                </div>
-                <h4 className="font-bold text-lg">Experience Ophunzila in Action</h4>
-                <p className="text-white/80 text-xs sm:text-sm mt-1 max-w-md">
-                  Discover how our syllabus-aligned lessons, AI tutor in English & Chichewa, and past exam simulations boost MSCE student scores.
-                </p>
-                <Link
-                  to="/signup"
-                  onClick={() => setVideoOpen(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-[#16a064] hover:bg-[#138a5b] text-white text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  Start Your Free Trial
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* ── Ticker ─────────────────────────────────────────────── */}
+      <div className="mt-14 -mx-5 border-y border-[var(--line)] bg-[var(--paper-soft)] py-3 sm:-mx-8">
+        <Marquee speed="46s">
+          {subjects.map((s) => (
+            <span key={s} className="flex items-center">
+              <span className="oph-mono px-6 text-[var(--ink)] opacity-80">{s}</span>
+              <span className="text-[var(--tangerine)]">✳</span>
+            </span>
+          ))}
+        </Marquee>
+      </div>
     </section>
   );
 };

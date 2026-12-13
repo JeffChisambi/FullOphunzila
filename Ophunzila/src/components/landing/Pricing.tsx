@@ -1,103 +1,215 @@
-import { Check } from "lucide-react";
-import "@/components/reactbits/PillNav.css";
-import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
-import SplitText from "@/components/reactbits/SplitText";
-import BlurText from "@/components/reactbits/BlurText";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check } from "lucide-react";
+import { Reveal, SectionHeading } from "./ui";
+import { cn } from "@/lib/utils";
 
-const plans = [
+type Plan = {
+  name: string;
+  tag: string;
+  price: string;
+  unit: string;
+  blurb: string;
+  features: string[];
+  cta: string;
+  to?: string;
+  href?: string;
+  featured?: boolean;
+};
+
+const plans: Plan[] = [
   {
-    name: "Free Access",
+    name: "Free",
+    tag: "Get started",
     price: "MWK 0",
-    period: " /forever",
-    features: ["Basic study materials", "Limited AI tutor usage", "Sample quizzes"],
-    cta: "Get Started",
-    popular: false,
-  },
-  {
-    name: "Monthly Pro",
-    price: "MWK 10,000",
-    period: "/month",
-    features: ["Full course access", "Unlimited AI tutor", "Mock exam prep", "Progress tracking"],
-    cta: "Start Monthly",
-    popular: false,
+    unit: "forever, no card",
+    blurb: "Enough to see whether the platform fits how you study.",
+    features: [
+      "Sample lessons in every subject",
+      "Limited AI tutor questions",
+      "Starter quizzes",
+      "Progress tracking",
+    ],
+    cta: "Create account",
+    to: "/signup",
   },
   {
     name: "Term Success",
+    tag: "Most chosen",
     price: "MWK 25,000",
-    period: "/3 months",
-    features: ["Everything in Pro", "Priority AI support", "Downloadable notes", "Best for MSCE prep"],
-    cta: "Start Term Plan",
-    popular: true,
+    unit: "per term · ~3 months",
+    blurb: "The plan most learners pick before an MSCE sitting.",
+    features: [
+      "Every subject, every lesson",
+      "Unlimited AI tutor questions",
+      "Full past-paper and quiz bank",
+      "Virtual lab experiments",
+      "Downloadable notes",
+      "Priority support",
+    ],
+    cta: "Start Term Success",
+    to: "/signup",
+    featured: true,
   },
   {
-    name: "For Schools",
+    name: "Schools",
+    tag: "5+ seats",
     price: "Custom",
-    period: "",
-    features: ["Bulk student accounts", "Teacher analytics", "Offline sync tools", "Dedicated account rep"],
-    cta: "Contact Support",
-    popular: false,
+    unit: "bulk student accounts",
+    blurb: "For schools and learning centres enrolling a cohort.",
+    features: [
+      "Bulk student accounts",
+      "Teacher progress dashboard",
+      "Offline-friendly lesson packs",
+      "Dedicated account manager",
+    ],
+    cta: "Talk to us",
+    href: "mailto:hello@ophunzila.com",
   },
 ];
 
-const Pricing = () => (
-  <section className="relative py-20 overflow-hidden" id="pricing" style={{ background: "#d4f0e2" }}>
-    {/* Blob — top-left */}
-    <svg aria-hidden="true" className="absolute -top-16 -left-20 w-[250px] h-[230px] opacity-40 pointer-events-none" viewBox="0 0 250 230" fill="none">
-      <ellipse cx="125" cy="115" rx="125" ry="115" fill="#a8dfc0" />
-    </svg>
-    {/* Blob — bottom-right */}
-    <svg aria-hidden="true" className="absolute -bottom-14 -right-16 w-[200px] h-[185px] opacity-38 pointer-events-none" viewBox="0 0 200 185" fill="none">
-      <ellipse cx="100" cy="92" rx="100" ry="92" fill="#b6e4c8" />
-    </svg>
-    {/* Tiny dot */}
-    <svg aria-hidden="true" className="absolute top-16 right-[32%] w-[11px] h-[11px] opacity-55 pointer-events-none" viewBox="0 0 11 11" fill="none">
-      <circle cx="5.5" cy="5.5" r="5.5" fill="#7ecba0" />
-    </svg>
+const assurances = [
+  "Cancel any time — no lock-in",
+  "Pay in full or in three parts",
+  "Switch subjects for free in week one",
+];
 
-    <div className="container space-y-12">
-      <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          <SplitText text="Affordable Learning for Everyone" />
-        </h2>
-        <p className="text-muted-foreground">
-          <BlurText text="Choose a plan that works for you." delay={0.2} stagger={0.04} />
-        </p>
-      </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
+const Pricing = () => (
+  <section id="pricing" className="relative scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24">
+    <div className="mx-auto w-full max-w-[1240px]">
+      <SectionHeading
+        index="08"
+        eyebrow="Pricing"
+        title={
+          <>
+            Honest pricing.
+          </>
+        }
+        lede="Start free. Upgrade when you're ready to sit the exam. Every paid plan includes the AI tutor, quizzes and exam practice."
+      />
+
+      <div className="mt-14 grid gap-5 lg:grid-cols-3">
         {plans.map((p, i) => (
-          <AnimatedContent key={p.name} distance={45} delay={i * 0.1} className="h-full">
-            <SpotlightCard
-              className={`glass glass-hover rounded-2xl p-8 h-full ${p.popular ? "ring-2 ring-primary" : ""}`}
-              innerClassName="flex flex-col h-full"
-              spotlightColor={p.popular ? "rgba(22,160,100,0.25)" : "rgba(22,160,100,0.15)"}
-            >
-              {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full whitespace-nowrap z-20">Best Value</span>
+          <Reveal key={p.name} delay={i * 0.06} className="h-full">
+            <div
+              className={cn(
+                "oph-lift relative flex h-full flex-col rounded-[1.4rem] border p-6 sm:p-7",
+                p.featured
+                  ? "border-[var(--forest)] bg-[var(--forest)] text-[var(--paper)]"
+                  : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]",
               )}
-              <h3 className="font-bold text-lg">{p.name}</h3>
-              <div className="mt-4 mb-6">
-                <span className="text-3xl font-extrabold">{p.price}</span>
-                <span className="text-muted-foreground text-sm">{p.period}</span>
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3
+                  className={cn(
+                    "oph-display text-[1.6rem] leading-none",
+                    p.featured ? "text-[var(--paper)]" : "text-[var(--ink)]",
+                  )}
+                >
+                  {p.name}
+                </h3>
+                <span
+                  className={cn(
+                    "oph-mono rounded-full px-2.5 py-1",
+                    p.featured
+                      ? "bg-[var(--lime)] text-[var(--forest-deep)]"
+                      : "bg-[var(--paper-deep)] text-[var(--muted)]",
+                  )}
+                >
+                  [{p.tag}]
+                </span>
               </div>
-              <ul className="space-y-3 flex-1">
+
+              <p
+                className={cn(
+                  "mt-3 text-[0.8125rem] leading-relaxed",
+                  p.featured ? "text-[rgba(243,239,230,0.66)]" : "text-[var(--muted)]",
+                )}
+              >
+                {p.blurb}
+              </p>
+
+              <div
+                className={cn(
+                  "mt-6 border-y py-5",
+                  p.featured ? "border-[rgba(243,239,230,0.2)]" : "border-[var(--line)]",
+                )}
+              >
+                <p
+                  className={cn(
+                    "oph-display text-[2.6rem] leading-none",
+                    p.featured ? "text-[var(--paper)]" : "text-[var(--ink)]",
+                  )}
+                >
+                  {p.price}
+                </p>
+                <p
+                  className={cn(
+                    "oph-mono mt-2",
+                    p.featured ? "text-[rgba(243,239,230,0.5)]" : "text-[var(--muted)]",
+                  )}
+                >
+                  {p.unit}
+                </p>
+              </div>
+
+              <ul className="mt-5 flex-1 space-y-3">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                    <span className="text-muted-foreground">{f}</span>
+                  <li key={f} className="flex items-start gap-2.5">
+                    <Check
+                      className={cn(
+                        "mt-0.5 h-4 w-4 shrink-0",
+                        p.featured ? "text-[var(--lime)]" : "text-[var(--moss)]",
+                      )}
+                      strokeWidth={2.25}
+                    />
+                    <span
+                      className={cn(
+                        "text-[0.8125rem] leading-relaxed",
+                        p.featured ? "text-[rgba(243,239,230,0.8)]" : "text-[var(--ink-soft)]",
+                      )}
+                    >
+                      {f}
+                    </span>
                   </li>
                 ))}
               </ul>
-              <div className="pill-cta-group w-full mt-8">
-                <a
-                  className="pill-cta flex-1"
-                  href={p.name === "For Schools" ? "mailto:support@ophunzila.com" : "/login"}
-                >
-                  {p.cta}
-                </a>
+
+              <div className="mt-7">
+                {p.href ? (
+                  <a
+                    href={p.href}
+                    className={cn(
+                      "oph-btn w-full",
+                      p.featured ? "oph-btn--accent" : "oph-btn--ghost",
+                    )}
+                  >
+                    {p.cta}
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                  </a>
+                ) : (
+                  <Link
+                    to={p.to!}
+                    className={cn(
+                      "oph-btn w-full",
+                      p.featured ? "oph-btn--accent" : "oph-btn--dark",
+                    )}
+                  >
+                    {p.cta}
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                  </Link>
+                )}
               </div>
-            </SpotlightCard>
-          </AnimatedContent>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+        {assurances.map((a) => (
+          <span key={a} className="oph-mono flex items-center gap-2 text-[var(--muted)]">
+            <Check className="h-3.5 w-3.5 text-[var(--moss)]" strokeWidth={2.25} />
+            {a}
+          </span>
         ))}
       </div>
     </div>

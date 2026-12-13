@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -417,4 +417,281 @@ body {
 
 .dark * {
   scrollbar-color: #16a064 hsl(222 20% 12%);
+}
+
+/* ===================================================================
+   LANDING — Editorial academy design system (Coursiva-inspired)
+   Cream paper, forest ink, tangerine accents, mono meta labels,
+   giant condensed display type and a film-grain overlay.
+   =================================================================== */
+
+.oph-landing {
+  --paper: #f3efe6;
+  --paper-deep: #e8e2d4;
+  --paper-soft: #efeadf;
+  --ink: #17231c;
+  --ink-soft: #3f4a42;
+  --muted: #75786a;
+  --forest: #17392f;
+  --forest-deep: #0d2a21;
+  --moss: #2f6b52;
+  --leaf: #1dbb8d;
+  --lime: #d9f073;
+  --tangerine: #e8612c;
+  --tangerine-deep: #c94d1d;
+  --line: rgba(23, 35, 28, 0.16);
+  --line-strong: rgba(23, 35, 28, 0.35);
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.oph-landing ::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Film grain — fixed overlay above the page content but below the nav
+   (nav uses z-50) so menus and modals stay crisp and legible. */
+.oph-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23n)' opacity='0.30'/></svg>");
+  background-size: 260px 260px;
+}
+
+/* ── Display typography ─────────────────────────────────────────── */
+.oph-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+}
+
+.oph-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Body copy inside the landing page reads a touch larger + warmer */
+.oph-landing p.oph-copy {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Rounded editorial media blocks */
+.oph-media {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--paper-deep);
+}
+.oph-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.oph-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.oph-btn:active { transform: translateY(1px); }
+
+.oph-btn--dark {
+  background: var(--forest);
+  color: var(--paper);
+  border: 1px solid var(--forest);
+}
+.oph-btn--dark:hover {
+  background: var(--forest-deep);
+  box-shadow: 0 14px 30px -16px rgba(13, 42, 33, 0.8);
+}
+
+.oph-btn--accent {
+  background: var(--tangerine);
+  color: #fff8f2;
+  border: 1px solid var(--tangerine);
+}
+.oph-btn--accent:hover { background: var(--tangerine-deep); }
+
+.oph-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.oph-btn--ghost:hover { background: rgba(23, 35, 28, 0.05); border-color: var(--ink); }
+
+.oph-btn--ghost-light {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(243, 239, 230, 0.35);
+}
+.oph-btn--ghost-light:hover { background: rgba(243, 239, 230, 0.1); border-color: var(--paper); }
+
+/* ── Underline link with animated rule ──────────────────────────── */
+.oph-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.25rem;
+}
+.oph-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.oph-link:hover::after { transform: scaleX(0.35); }
+
+/* ── Marquee ticker ─────────────────────────────────────────────── */
+.oph-marquee {
+  display: flex;
+  width: max-content;
+  animation: oph-marquee var(--oph-marquee-speed, 38s) linear infinite;
+}
+.oph-marquee--reverse { animation-direction: reverse; }
+.oph-marquee-group:hover .oph-marquee { animation-play-state: paused; }
+
+@keyframes oph-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── Accordion (custom, buttery) ────────────────────────────────── */
+.oph-accordion-item { border-top: 1px solid var(--line); }
+.oph-accordion-item:last-child { border-bottom: 1px solid var(--line); }
+
+.oph-accordion-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.oph-accordion-trigger:hover { color: var(--tangerine-deep); }
+
+.oph-accordion-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.oph-accordion-item[data-open="true"] .oph-accordion-icon {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Card hover lift ────────────────────────────────────────────── */
+.oph-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.oph-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px -32px rgba(23, 57, 47, 0.45);
+}
+
+/* Editorial image zoom on hover */
+.oph-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.oph-zoom:hover img { transform: scale(1.045); }
+
+/* ── Navigation ─────────────────────────────────────────────────── */
+.oph-nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+.oph-nav-link:hover { opacity: 1; }
+
+/* ── Dark sections that flip the palette ────────────────────────── */
+.oph-dark-section {
+  background: var(--forest-deep);
+  color: var(--paper);
+}
+.oph-dark-section p.oph-copy { color: rgba(243, 239, 230, 0.68); }
+.oph-dark-section .oph-mono { color: rgba(243, 239, 230, 0.55); }
+
+/* Dotted texture used behind dark hero-style panels */
+.oph-dotted {
+  background-image: radial-gradient(rgba(243, 239, 230, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Rotating "sticker" badge */
+@keyframes oph-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.oph-spin-slow { animation: oph-spin-slow 22s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oph-marquee,
+  .oph-spin-slow {
+    animation: none !important;
+  }
+  .oph-lift:hover { transform: none; }
 }

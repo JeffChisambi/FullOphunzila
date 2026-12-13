@@ -1,42 +1,68 @@
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import SplitText from "@/components/reactbits/SplitText";
-import BlurText from "@/components/reactbits/BlurText";
-import StarBorder from "@/components/reactbits/StarBorder";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "./ui";
 
+/**
+ * Closing band. Dark inverted panel with the reference's
+ * "your next skill starts in a few weeks" energy.
+ */
 const FinalCTA = () => (
-  <section
-    className="py-20 text-white relative overflow-hidden"
-    style={{ background: "linear-gradient(135deg, #0d6644 0%, #16a064 60%, #1db87a 100%)" }}
-  >
-    {/* Decorative blobs */}
-    <svg aria-hidden="true" className="absolute -top-20 -left-20 w-[260px] h-[240px] opacity-20 pointer-events-none" viewBox="0 0 260 240" fill="none">
-      <ellipse cx="130" cy="120" rx="130" ry="120" fill="#61f0a8" />
-    </svg>
-    <svg aria-hidden="true" className="absolute -bottom-16 -right-16 w-[220px] h-[200px] opacity-15 pointer-events-none" viewBox="0 0 220 200" fill="none">
-      <ellipse cx="110" cy="100" rx="110" ry="100" fill="#61f0a8" />
-    </svg>
+  <section className="relative px-5 py-20 sm:px-8 sm:py-24">
+    <div className="mx-auto w-full max-w-[1240px]">
+      <div className="oph-dark-section relative overflow-hidden rounded-[1.75rem] px-6 py-14 sm:px-12 sm:py-20">
+        <div className="oph-dotted pointer-events-none absolute inset-0 opacity-[0.16]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 left-1/4 h-[26rem] w-[26rem] rounded-full opacity-20 blur-[100px]"
+          style={{ background: "radial-gradient(circle, #d9f073 0%, transparent 70%)" }}
+        />
 
-    <div className="container max-w-2xl text-center space-y-6 relative z-10">
-      <h2 className="text-3xl md:text-4xl font-bold">
-        <SplitText text="Your Second Chance Starts Today" />
-      </h2>
-      <p className="text-white/75 text-lg">
-        <BlurText text="You don't need to go back to a classroom to move forward. Start learning now and take control of your future." delay={0.2} stagger={0.02} />
-      </p>
-      <AnimatedContent distance={26} delay={0.2}>
-        <div className="flex flex-wrap justify-center gap-4">
-          <StarBorder color="#bffada" speed="4s">
-            <Button size="lg" className="bg-white text-primary font-semibold hover:bg-white/90 shadow-lg" asChild>
-              <Link to="/signup">Create Free Account</Link>
-            </Button>
-          </StarBorder>
-          <Button size="lg" className="bg-white/10 border border-white/50 text-white font-semibold hover:bg-white/20 backdrop-blur-sm" asChild>
-            <Link to="/signup">Start Your First Lesson</Link>
-          </Button>
+        <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <span className="oph-mono text-[rgba(243,239,230,0.5)]">[10] Start learning</span>
+            <Reveal>
+              <h2 className="oph-display mt-5 text-[clamp(2.8rem,7vw,5.4rem)] text-[var(--paper)]">
+                Your next chance
+                <br />
+                starts in <span className="text-[var(--lime)]">a few weeks.</span>
+              </h2>
+            </Reveal>
+            <p className="mt-5 max-w-[46ch] text-[1.0625rem] leading-relaxed text-[rgba(243,239,230,0.66)]">
+              Free to start, no card needed. Pick a subject today and sit your
+              first practice paper this week.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link to="/signup" className="oph-btn oph-btn--accent h-12 px-6">
+                Create free account
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+              <Link to="/login" className="oph-btn oph-btn--ghost-light h-12 px-6">
+                I already have an account
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4">
+            <ul className="space-y-3 border-t border-[rgba(243,239,230,0.2)] pt-5">
+              {[
+                "10 subjects, full MSCE syllabus",
+                "AI tutor in English & Chichewa",
+                "30+ virtual science experiments",
+                "Accredited exam centres in 4 cities",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[0.8125rem] leading-relaxed text-[rgba(243,239,230,0.72)]"
+                >
+                  <span className="mt-[0.4rem] inline-block h-1 w-1 shrink-0 rounded-full bg-[var(--lime)]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </AnimatedContent>
+      </div>
     </div>
   </section>
 );
