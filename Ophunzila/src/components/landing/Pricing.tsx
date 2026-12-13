@@ -1,5 +1,9 @@
 import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import "@/components/reactbits/PillNav.css";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import SplitText from "@/components/reactbits/SplitText";
+import BlurText from "@/components/reactbits/BlurText";
 
 const plans = [
   {
@@ -53,32 +57,47 @@ const Pricing = () => (
 
     <div className="container space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">Affordable Learning for Everyone</h2>
-        <p className="text-muted-foreground">Choose a plan that works for you.</p>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="Affordable Learning for Everyone" />
+        </h2>
+        <p className="text-muted-foreground">
+          <BlurText text="Choose a plan that works for you." delay={0.2} stagger={0.04} />
+        </p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
-        {plans.map((p) => (
-          <div key={p.name} className={`bg-card rounded-2xl border p-8 flex flex-col ${p.popular ? "ring-2 ring-primary shadow-lg relative" : "hover:shadow-md transition-shadow"}`}>
-            {p.popular && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full whitespace-nowrap">Best Value</span>
-            )}
-            <h3 className="font-bold text-lg">{p.name}</h3>
-            <div className="mt-4 mb-6">
-              <span className="text-3xl font-extrabold">{p.price}</span>
-              <span className="text-muted-foreground text-sm">{p.period}</span>
-            </div>
-            <ul className="space-y-3 flex-1">
-              {p.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
-                  <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground">{f}</span>
-                </li>
-              ))}
-            </ul>
-            <Button className="mt-8 w-full" variant={p.popular ? "default" : "outline"} asChild>
-              <a href={p.name === "For Schools" ? "mailto:support@ophunzila.com" : "/login"}>{p.cta}</a>
-            </Button>
-          </div>
+        {plans.map((p, i) => (
+          <AnimatedContent key={p.name} distance={45} delay={i * 0.1} className="h-full">
+            <SpotlightCard
+              className={`glass glass-hover rounded-2xl p-8 h-full ${p.popular ? "ring-2 ring-primary" : ""}`}
+              innerClassName="flex flex-col h-full"
+              spotlightColor={p.popular ? "rgba(22,160,100,0.25)" : "rgba(22,160,100,0.15)"}
+            >
+              {p.popular && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full whitespace-nowrap z-20">Best Value</span>
+              )}
+              <h3 className="font-bold text-lg">{p.name}</h3>
+              <div className="mt-4 mb-6">
+                <span className="text-3xl font-extrabold">{p.price}</span>
+                <span className="text-muted-foreground text-sm">{p.period}</span>
+              </div>
+              <ul className="space-y-3 flex-1">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-sm">
+                    <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                    <span className="text-muted-foreground">{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pill-cta-group w-full mt-8">
+                <a
+                  className="pill-cta flex-1"
+                  href={p.name === "For Schools" ? "mailto:support@ophunzila.com" : "/login"}
+                >
+                  {p.cta}
+                </a>
+              </div>
+            </SpotlightCard>
+          </AnimatedContent>
         ))}
       </div>
     </div>

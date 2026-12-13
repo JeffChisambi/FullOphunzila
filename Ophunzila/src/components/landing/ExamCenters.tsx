@@ -4,6 +4,10 @@ import RealExamVenuesIcon      from "@/assets/customIcons/RealExamVenuesIcon";
 import OfficiallyRecognizedIcon from "@/assets/customIcons/OfficiallyRecognizedIcon";
 import SupervisedSecureIcon     from "@/assets/customIcons/SupervisedSecureIcon";
 import CentersNearYouIcon       from "@/assets/customIcons/CentersNearYouIcon";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import GradientText from "@/components/reactbits/GradientText";
+import { EXAM_3D } from "@/assets/generated/heroAssets";
 
 const benefits = [
   {
@@ -47,37 +51,55 @@ const ExamCenters = () => (
 
     <div className="container relative max-w-6xl space-y-12">
       {/* Badge + Heading */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide uppercase">
-          <MapPin className="w-4 h-4" />
-          What Makes Us Different
-        </span>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
-          Learn Online. <span className="text-primary">Sit Your Exams in Person.</span>
-        </h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          We don't just prepare you — we take you all the way. After completing your courses online, walk into one of our <strong className="text-foreground">physical exam centers</strong> and write your MSCE exams for real.
-        </p>
-      </div>
+      <AnimatedContent distance={30}>
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide uppercase">
+            <MapPin className="w-4 h-4" />
+            What Makes Us Different
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
+            Learn Online. <GradientText className="font-bold">Sit Your Exams in Person.</GradientText>
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            We don't just prepare you — we take you all the way. After completing your courses online, walk into one of our <strong className="text-foreground">physical exam centers</strong> and write your MSCE exams for real.
+          </p>
+        </div>
+      </AnimatedContent>
+
+      {/* 3D achievement render */}
+      <AnimatedContent distance={30}>
+        <div className="flex justify-center">
+          <img
+            src={EXAM_3D}
+            alt="MSCE certificate, exam center and graduation cap"
+            className="h-52 md:h-64 w-auto object-contain render-fade drop-shadow-2xl rb-float"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </AnimatedContent>
 
       {/* Benefit cards */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {benefits.map((b) => (
-          <div
-            key={b.title}
-            className="group relative rounded-2xl border bg-card p-6 flex flex-col items-center text-center space-y-4 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-primary/30 transition-all duration-300"
-          >
-            {/* Illustrated icon */}
-            <div className="w-20 h-20 group-hover:scale-110 transition-transform duration-300 shrink-0">
-              <b.Icon glow />
-            </div>
-            <h3 className="text-lg font-semibold text-foreground">{b.title}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-          </div>
+        {benefits.map((b, i) => (
+          <AnimatedContent key={b.title} distance={40} delay={i * 0.1}>
+            <SpotlightCard
+              className="group glass glass-hover rounded-2xl p-6 h-full"
+              innerClassName="flex flex-col items-center text-center space-y-4"
+            >
+              {/* Illustrated icon */}
+              <div className="w-20 h-20 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                <b.Icon glow />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">{b.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+            </SpotlightCard>
+          </AnimatedContent>
         ))}
       </div>
 
       {/* CTA banner */}
+      <AnimatedContent distance={30}>
       <div className="rounded-2xl bg-primary p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-primary-foreground shadow-lg">
         <div className="space-y-2 text-center md:text-left">
           <h3 className="text-xl md:text-2xl font-bold">Ready to earn your MSCE certificate?</h3>
@@ -90,6 +112,7 @@ const ExamCenters = () => (
           <ArrowRight className="w-4 h-4" />
         </Button>
       </div>
+      </AnimatedContent>
     </div>
   </section>
 );

@@ -11,23 +11,26 @@ import Pricing from "@/components/landing/Pricing";
 import Testimonials from "@/components/landing/Testimonials";
 import FinalCTA from "@/components/landing/FinalCTA";
 import Footer from "@/components/landing/Footer";
+import ClickSpark from "@/components/reactbits/ClickSpark";
 
 const Index = () => (
-  <div className="min-h-screen pt-16" style={{ background: "#d4f0e2" }}>
-    <Navbar />
-    <Hero />
-    <ExamCenters />
-    <WhoItsFor />
-    <HowItWorks />
-    <AIFeature />
-    <Progress />
-    <MockExams />
-    <Community />
-    <Pricing />
-    <Testimonials />
-    <FinalCTA />
-    <Footer />
-  </div>
+  <ClickSpark sparkColor="#16a064">
+    <div className="min-h-screen pt-16 bg-[#faf8f5]">
+      <Navbar />
+      <Hero />
+      <ExamCenters />
+      <WhoItsFor />
+      <HowItWorks />
+      <AIFeature />
+      <Progress />
+      <MockExams />
+      <Community />
+      <Pricing />
+      <Testimonials />
+      <FinalCTA />
+      <Footer />
+    </div>
+  </ClickSpark>
 );
 
 export default Index;

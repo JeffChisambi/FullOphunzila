@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
+import BlurText from "@/components/reactbits/BlurText";
+import StarBorder from "@/components/reactbits/StarBorder";
 
 const FinalCTA = () => (
   <section
@@ -15,16 +19,24 @@ const FinalCTA = () => (
     </svg>
 
     <div className="container max-w-2xl text-center space-y-6 relative z-10">
-      <h2 className="text-3xl md:text-4xl font-bold">Your Second Chance Starts Today</h2>
-      <p className="text-white/75 text-lg">You don't need to go back to a classroom to move forward. Start learning now and take control of your future.</p>
-      <div className="flex flex-wrap justify-center gap-4">
-        <Button size="lg" className="bg-white text-primary font-semibold hover:bg-white/90 shadow-lg" asChild>
-          <Link to="/signup">Create Free Account</Link>
-        </Button>
-        <Button size="lg" className="bg-white/10 border border-white/50 text-white font-semibold hover:bg-white/20 backdrop-blur-sm" asChild>
-          <Link to="/signup">Start Your First Lesson</Link>
-        </Button>
-      </div>
+      <h2 className="text-3xl md:text-4xl font-bold">
+        <SplitText text="Your Second Chance Starts Today" />
+      </h2>
+      <p className="text-white/75 text-lg">
+        <BlurText text="You don't need to go back to a classroom to move forward. Start learning now and take control of your future." delay={0.2} stagger={0.02} />
+      </p>
+      <AnimatedContent distance={26} delay={0.2}>
+        <div className="flex flex-wrap justify-center gap-4">
+          <StarBorder color="#bffada" speed="4s">
+            <Button size="lg" className="bg-white text-primary font-semibold hover:bg-white/90 shadow-lg" asChild>
+              <Link to="/signup">Create Free Account</Link>
+            </Button>
+          </StarBorder>
+          <Button size="lg" className="bg-white/10 border border-white/50 text-white font-semibold hover:bg-white/20 backdrop-blur-sm" asChild>
+            <Link to="/signup">Start Your First Lesson</Link>
+          </Button>
+        </div>
+      </AnimatedContent>
     </div>
   </section>
 );

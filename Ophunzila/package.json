@@ -53,6 +53,7 @@
     "embla-carousel-react": "^8.6.0",
     "express": "^5.2.1",
     "framer-motion": "^12.38.0",
+    "gsap": "^3.13.0",
     "input-otp": "^1.4.2",
     "jodit": "^4.12.2",
     "jodit-react": "^5.3.21",

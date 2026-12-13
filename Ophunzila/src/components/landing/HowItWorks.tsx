@@ -2,6 +2,10 @@ import SubjectIcon from "@/assets/customIcons/SubjectIcon";
 import VideosNotesIcon from "@/assets/customIcons/VideosNotesIcon";
 import AITutorIcon from "@/assets/customIcons/AITutorIcon";
 import QuizzesProgressIcon from "@/assets/customIcons/QuizzesProgressIcon";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import SplitText from "@/components/reactbits/SplitText";
+import BlurText from "@/components/reactbits/BlurText";
 
 const steps = [
   {
@@ -45,25 +49,31 @@ const HowItWorks = () => (
 
     <div className="container space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">Simple Steps to Start Learning</h2>
-        <p className="text-muted-foreground max-w-xl mx-auto">Get started in minutes — no complicated setup required.</p>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="Simple Steps to Start Learning" />
+        </h2>
+        <p className="text-muted-foreground max-w-xl mx-auto">
+          <BlurText text="Get started in minutes — no complicated setup required." delay={0.2} stagger={0.03} />
+        </p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {steps.map((s, i) => (
-          <div
-            key={s.title}
-            className="relative bg-card rounded-2xl p-6 shadow-sm border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center text-center"
-          >
-            <span className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold z-10 shadow-md">
-              {i + 1}
-            </span>
-            {/* Custom icon illustration */}
-            <div className="w-24 h-24 mb-5 mt-1 group-hover:scale-105 transition-transform duration-300 shrink-0">
-              <s.Icon glow />
-            </div>
-            <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-          </div>
+          <AnimatedContent key={s.title} distance={45} delay={i * 0.12}>
+            <SpotlightCard
+              className="relative glass glass-hover rounded-2xl p-6 group h-full"
+              innerClassName="flex flex-col items-center text-center"
+            >
+              <span className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold z-20 shadow-md">
+                {i + 1}
+              </span>
+              {/* Custom icon illustration */}
+              <div className="w-24 h-24 mb-5 mt-1 group-hover:scale-105 transition-transform duration-300 shrink-0">
+                <s.Icon glow />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+            </SpotlightCard>
+          </AnimatedContent>
         ))}
       </div>
     </div>

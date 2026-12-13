@@ -1,4 +1,7 @@
 import { Star } from "lucide-react";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import SplitText from "@/components/reactbits/SplitText";
 
 const testimonials = [
   {
@@ -37,23 +40,30 @@ const Testimonials = () => (
 
     <div className="container space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">What Our Happy Students Say About Us</h2>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="What Our Happy Students Say About Us" />
+        </h2>
         <p className="text-muted-foreground">Real stories from real learners across Malawi.</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {testimonials.map((t) => (
-          <div key={t.name} className="bg-card rounded-2xl border p-8 space-y-4 hover:shadow-md transition-shadow">
-            <div className="flex gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-              ))}
-            </div>
-            <p className="text-muted-foreground leading-relaxed italic">"{t.quote}"</p>
-            <div>
-              <p className="font-semibold text-foreground">{t.name}</p>
-              <p className="text-xs text-muted-foreground">{t.location}</p>
-            </div>
-          </div>
+        {testimonials.map((t, i) => (
+          <AnimatedContent key={t.name} distance={45} delay={i * 0.12}>
+            <SpotlightCard
+              className="glass glass-hover rounded-2xl p-8 h-full"
+              innerClassName="space-y-4 text-left"
+            >
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, idx) => (
+                  <Star key={idx} className="w-4 h-4 fill-accent text-accent" />
+                ))}
+              </div>
+              <p className="text-muted-foreground leading-relaxed italic">"{t.quote}"</p>
+              <div>
+                <p className="font-semibold text-foreground">{t.name}</p>
+                <p className="text-xs text-muted-foreground">{t.location}</p>
+              </div>
+            </SpotlightCard>
+          </AnimatedContent>
         ))}
       </div>
     </div>

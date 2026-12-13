@@ -3,6 +3,9 @@ import TranslateLessonsIcon from "@/assets/customIcons/TranslateLessonsIcon";
 import AnswerAnytimeIcon from "@/assets/customIcons/AnswerAnytimeIcon";
 import GiveExamplesIcon from "@/assets/customIcons/GiveExamplesIcon";
 import AITutorIcon from "@/assets/customIcons/AITutorIcon";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
+import { AI_TUTOR_3D } from "@/assets/generated/heroAssets";
 
 const features = [
   { icon: TranslateLessonsIcon, text: "Translate lessons into simple language" },
@@ -28,43 +31,53 @@ const AIFeature = () => (
     <div className="container grid lg:grid-cols-2 gap-12 items-center">
       {/* Left: copy + feature list */}
       <div className="space-y-6">
-        <h2 className="text-3xl md:text-4xl font-bold">A Tutor That Never Gets Tired</h2>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="A Tutor That Never Gets Tired" />
+        </h2>
         <p className="text-muted-foreground text-lg">Our AI assistant helps you:</p>
         <ul className="space-y-4">
           {/* First item uses the custom AITutorIcon inline */}
-          <li className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-              <div className="w-7 h-7">
-                <AITutorIcon glow={false} />
-              </div>
-            </div>
-            <span className="text-foreground">Explain difficult topics step-by-step</span>
-          </li>
-          {features.map((f) => (
-            <li key={f.text} className="flex items-center gap-4">
+          <AnimatedContent direction="horizontal" reverse distance={30}>
+            <li className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                 <div className="w-7 h-7">
-                  <f.icon glow={false} />
+                  <AITutorIcon glow={false} />
                 </div>
               </div>
-              <span className="text-foreground">{f.text}</span>
+              <span className="text-foreground">Explain difficult topics step-by-step</span>
             </li>
+          </AnimatedContent>
+          {features.map((f, i) => (
+            <AnimatedContent key={f.text} direction="horizontal" reverse distance={30} delay={(i + 1) * 0.1}>
+              <li className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7">
+                    <f.icon glow={false} />
+                  </div>
+                </div>
+                <span className="text-foreground">{f.text}</span>
+              </li>
+            </AnimatedContent>
           ))}
         </ul>
         <p className="text-sm font-medium text-accent">👉 It's like having a teacher with you 24/7.</p>
       </div>
 
       {/* Right: AI Tutor illustration + chat card */}
-      <div className="space-y-8">
-        {/* Large icon display */}
+      <AnimatedContent className="space-y-8" distance={45} delay={0.15}>
+        {/* Large 3D AI tutor render */}
         <div className="flex justify-center">
-          <div className="w-36 h-36 drop-shadow-2xl animate-bounce-slow">
-            <AITutorIcon glow />
-          </div>
+          <img
+            src={AI_TUTOR_3D}
+            alt="Friendly 3D AI tutor assistant"
+            className="h-44 md:h-52 w-auto object-contain render-fade drop-shadow-2xl rb-float"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         {/* Chat demo card */}
-        <div className="bg-white/70 backdrop-blur-md rounded-[2rem] shadow-xl border border-white/50 p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div className="glass-strong rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16" />
 
@@ -122,7 +135,7 @@ const AIFeature = () => (
             </div>
           </div>
         </div>
-      </div>
+      </AnimatedContent>
     </div>
   </section>
 );

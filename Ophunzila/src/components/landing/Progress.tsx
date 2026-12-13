@@ -1,11 +1,26 @@
 import { TrendingUp, Target, BookCheck, Award } from "lucide-react";
-import QuizzesProgressIcon from "@/assets/customIcons/QuizzesProgressIcon";
+import { PROGRESS_3D } from "@/assets/generated/heroAssets";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import SplitText from "@/components/reactbits/SplitText";
+import BlurText from "@/components/reactbits/BlurText";
+import CountUp from "@/components/reactbits/CountUp";
 
-const metrics = [
-  { icon: BookCheck, value: "85%",   label: "Learners complete at least one course" },
-  { icon: TrendingUp, value: "30%",  label: "Average quiz score improvement" },
-  { icon: Target, value: "1,200+",   label: "Lessons completed weekly" },
-  { icon: Award, value: "24/7",      label: "AI tutor availability" },
+interface Metric {
+  icon: typeof BookCheck;
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  separator?: string;
+  display?: string;
+  label: string;
+}
+
+const metrics: Metric[] = [
+  { icon: BookCheck,  to: 85,    suffix: "%", label: "Learners complete at least one course" },
+  { icon: TrendingUp, to: 30,    suffix: "%", label: "Average quiz score improvement" },
+  { icon: Target,     to: 1200,  suffix: "+", separator: ",", label: "Lessons completed weekly" },
+  { icon: Award,      to: 0, display: "24/7", label: "AI tutor availability" },
 ];
 
 const Progress = () => (
@@ -23,26 +38,54 @@ const Progress = () => (
 
     <div className="container space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl md:text-4xl font-bold">See Your Growth Every Day</h2>
-        <p className="text-muted-foreground max-w-lg mx-auto">Track completed lessons, monitor quiz scores, identify weak areas, and improve consistently.</p>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="See Your Growth Every Day" />
+        </h2>
+        <p className="text-muted-foreground max-w-lg mx-auto">
+          <BlurText text="Track completed lessons, monitor quiz scores, identify weak areas, and improve consistently." delay={0.2} stagger={0.02} />
+        </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left: large QuizzesProgressIcon illustration */}
-        <div className="flex justify-center">
-          <div className="w-48 h-48 drop-shadow-2xl">
-            <QuizzesProgressIcon glow />
+        {/* Left: large 3D analytics render */}
+        <AnimatedContent direction="horizontal" reverse distance={50}>
+          <div className="flex justify-center">
+            <img
+              src={PROGRESS_3D}
+              alt="3D analytics dashboard showing progress and achievements"
+              className="h-56 md:h-72 w-auto object-contain render-fade drop-shadow-2xl rb-float"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-        </div>
+        </AnimatedContent>
 
         {/* Right: metric cards */}
         <div className="grid sm:grid-cols-2 gap-6">
-          {metrics.map((m) => (
-            <div key={m.label} className="bg-card rounded-2xl border p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
-              <m.icon className="w-8 h-8 text-primary mx-auto mb-3 group-hover:scale-110 transition-transform" />
-              <p className="text-3xl font-bold text-foreground">{m.value}</p>
-              <p className="text-sm text-muted-foreground mt-1">{m.label}</p>
-            </div>
+          {metrics.map((m, i) => (
+            <AnimatedContent key={m.label} distance={40} delay={i * 0.1}>
+              <SpotlightCard
+                className="glass glass-hover rounded-2xl p-6 group h-full"
+                innerClassName="text-center"
+              >
+                <m.icon className="w-8 h-8 text-primary mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                <p className="text-3xl font-bold text-foreground">
+                  {m.display ? (
+                    m.display
+                  ) : (
+                    <CountUp
+                      to={m.to}
+                      prefix={m.prefix}
+                      suffix={m.suffix}
+                      separator={m.separator}
+                      delay={i * 0.1}
+                      duration={1.8}
+                    />
+                  )}
+                </p>
+                <p className="text-sm text-muted-foreground mt-1">{m.label}</p>
+              </SpotlightCard>
+            </AnimatedContent>
           ))}
         </div>
       </div>

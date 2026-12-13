@@ -1,4 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
 
 const bullets = [
   "Left school early? You can start again",
@@ -25,19 +27,27 @@ const WhoItsFor = () => (
     </svg>
 
     <div className="container max-w-3xl text-center space-y-8">
-      <h2 className="text-3xl md:text-4xl font-bold">Built for Real People, Real Challenges</h2>
-      <ul className="space-y-4 text-left mx-auto max-w-lg">
-        {bullets.map((b) => (
-          <li key={b} className="flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span className="text-muted-foreground">{b}</span>
-          </li>
+      <h2 className="text-3xl md:text-4xl font-bold">
+        <SplitText text="Built for Real People, Real Challenges" />
+      </h2>
+      <ul className="glass rounded-3xl p-8 space-y-4 text-left mx-auto max-w-lg">
+        {bullets.map((b, i) => (
+          <AnimatedContent key={b} direction="horizontal" reverse distance={30} delay={i * 0.1}>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+              <span className="text-muted-foreground">{b}</span>
+            </li>
+          </AnimatedContent>
         ))}
       </ul>
-      <p className="font-semibold text-foreground">This platform is designed for:</p>
+      <AnimatedContent distance={20}>
+        <p className="font-semibold text-foreground">This platform is designed for:</p>
+      </AnimatedContent>
       <div className="flex flex-wrap justify-center gap-3">
-        {tags.map((t) => (
-          <span key={t} className="px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">{t}</span>
+        {tags.map((t, i) => (
+          <AnimatedContent key={t} distance={20} delay={i * 0.08}>
+            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium transition-transform hover:scale-105">{t}</span>
+          </AnimatedContent>
         ))}
       </div>
     </div>

@@ -2,6 +2,10 @@ import DiscussionGroupsIcon from "@/assets/customIcons/DiscussionGroupsIcon";
 import ShareResourcesIcon from "@/assets/customIcons/ShareResourcesIcon";
 import AskQuestionsIcon from "@/assets/customIcons/AskQuestionsIcon";
 import LearnWithOthersIcon from "@/assets/customIcons/LearnWithOthersIcon";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import SplitText from "@/components/reactbits/SplitText";
+import { COMMUNITY_3D } from "@/assets/generated/heroAssets";
 
 const items = [
   { Icon: DiscussionGroupsIcon, text: "Join discussion groups" },
@@ -29,7 +33,8 @@ const Community = () => (
 
     <div className="container grid lg:grid-cols-2 gap-12 items-center">
       {/* Left: Community chat card */}
-      <div className="order-2 lg:order-1 bg-white/70 backdrop-blur-md rounded-[2.5rem] border border-white/50 p-8 space-y-6 shadow-2xl relative overflow-hidden group">
+      <AnimatedContent className="order-2 lg:order-1" direction="horizontal" reverse distance={50}>
+      <div className="glass-strong rounded-[2.5rem] p-8 space-y-6 relative overflow-hidden group">
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary/20 via-primary to-primary/20" />
         
         <div className="flex items-center justify-between mb-4">
@@ -75,21 +80,35 @@ const Community = () => (
           </div>
         </div>
       </div>
+      </AnimatedContent>
 
       {/* Right: copy + icon grid */}
       <div className="order-1 lg:order-2 space-y-8">
-        <h2 className="text-3xl md:text-4xl font-bold">You're Not Learning Alone</h2>
+        <AnimatedContent distance={30}>
+          <img
+            src={COMMUNITY_3D}
+            alt="3D group of students learning together"
+            className="h-40 md:h-48 w-auto object-contain render-fade drop-shadow-2xl rb-float mx-auto lg:mx-0"
+            loading="lazy"
+            decoding="async"
+          />
+        </AnimatedContent>
+        <h2 className="text-3xl md:text-4xl font-bold">
+          <SplitText text="You're Not Learning Alone" />
+        </h2>
         <div className="grid grid-cols-2 gap-4">
-          {items.map((f) => (
-            <div
-              key={f.text}
-              className="bg-card rounded-2xl border p-4 flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
-            >
-              <div className="w-16 h-16 group-hover:scale-110 transition-transform duration-300">
-                <f.Icon glow />
-              </div>
-              <span className="text-sm font-medium text-foreground leading-snug">{f.text}</span>
-            </div>
+          {items.map((f, i) => (
+            <AnimatedContent key={f.text} distance={40} delay={i * 0.1}>
+              <SpotlightCard
+                className="glass glass-hover rounded-2xl p-4 group h-full"
+                innerClassName="flex flex-col items-center text-center gap-3"
+              >
+                <div className="w-16 h-16 group-hover:scale-110 transition-transform duration-300">
+                  <f.Icon glow />
+                </div>
+                <span className="text-sm font-medium text-foreground leading-snug">{f.text}</span>
+              </SpotlightCard>
+            </AnimatedContent>
           ))}
         </div>
       </div>

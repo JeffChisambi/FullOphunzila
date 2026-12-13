@@ -4,13 +4,19 @@ import { Button } from "@/components/ui/button";
 import {
   Sun, Moon, Play, Pause, RotateCcw,
   Zap, FlaskConical, Microscope, CheckCircle2,
+  Sprout, Leaf, Beaker, TestTube, Droplet,
 } from "lucide-react";
 import { useExperimentNav } from "@/hooks/useExperimentNav";
 import ExperimentShell from "@/components/lab/ExperimentShell";
+import GuidedArrow from "@/components/lab/GuidedArrow";
+import PlacementActivity from "@/components/lab/PlacementActivity";
 import {
-  PhotoIntroSVG, DestarchSVG, SetupSVG, TimelapseSVG,
-  DualBoilSVG, DualEthanolSVG, DualIodineSVG,
+  PhotoIntroSVG, DestarchSVG, TimelapseSVG, DualIodineSVG,
 } from "@/components/photosynthesis/PhotosynthesisSVG";
+
+const SLATE = "#64748b";
+const GREEN = "#16a064";
+const BLUE = "#3b82f6";
 
 const STEPS = [
   { id: 0, label: "Intro" },
@@ -71,6 +77,9 @@ export default function PhotosynthesisExperiment() {
   const [iodineRevealed, setIodineRevealed]   = useState(false);
   const [revealedQs, setRevealedQs]           = useState([]);
   const [autoPlay, setAutoPlay]               = useState(false);
+  const [setupDone, setSetupDone]             = useState(false);
+  const [boilDone, setBoilDone]               = useState(false);
+  const [ethanolDone, setEthanolDone]         = useState(false);
   const destarchRef = useRef(null);
   const timeRef     = useRef(null);
 
@@ -79,6 +88,7 @@ export default function PhotosynthesisExperiment() {
     setDestarchProg(0); setDestarchRunning(false);
     setTimeIntensity(0); setTimeRunning(false);
     setIodineRevealed(false); setRevealedQs([]);
+    setSetupDone(false); setBoilDone(false); setEthanolDone(false);
     clearInterval(destarchRef.current);
     clearInterval(timeRef.current);
   };
@@ -120,7 +130,7 @@ export default function PhotosynthesisExperiment() {
   useEffect(() => {
     if (!autoPlay) return;
     if (step >= TOTAL_STEPS - 1) { setAutoPlay(false); return; }
-    const interactiveSteps = new Set([1, 3]);
+    const interactiveSteps = new Set([1, 2, 3, 4, 5, 6]);
     if (interactiveSteps.has(step)) { setAutoPlay(false); return; }
     const t = setTimeout(() => goTo(step + 1), 3800);
     return () => clearTimeout(t);
@@ -134,7 +144,13 @@ export default function PhotosynthesisExperiment() {
   const toggleQ = (i) =>
     setRevealedQs((prev) => prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]);
 
-  const canAdvance = step === 1 ? destarchProg >= 1 : true;
+  const canAdvance =
+    step === 1 ? destarchProg >= 1 :
+    step === 2 ? setupDone :
+    step === 4 ? boilDone :
+    step === 5 ? ethanolDone :
+    step === 6 ? iodineRevealed :
+    true;
 
   const autoPlayButton = (
     <Button
@@ -266,6 +282,11 @@ export default function PhotosynthesisExperiment() {
                 ))}
               </div>
 
+              {destarchProg === 0 && !destarchRunning && (
+                <div className="flex justify-center">
+                  <GuidedArrow direction="down" label="Tap to start" color="#334155" />
+                </div>
+              )}
               <div className="flex gap-3">
                 <Button onClick={startDestarch} disabled={destarchRunning || destarchProg >= 1}
                   className="flex-1 gap-2 bg-slate-700 hover:bg-slate-800 text-white">
@@ -291,22 +312,31 @@ export default function PhotosynthesisExperiment() {
           </div>
         )}
 
-        {/* ════════════ STEP 2: SETUP ════════════ */}
+        {/* ════════════ STEP 2: SETUP (interactive) ════════════ */}
         {step === 2 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center w-full">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="rounded-3xl border-2 border-green-500/25 bg-gradient-to-br from-card to-green-500/5 p-4 flex items-center justify-center"
-              style={{ minHeight: 310 }}>
-              <div className="w-full max-w-sm">
-                <SetupSVG />
-              </div>
+              className="rounded-3xl border-2 border-green-500/25 bg-gradient-to-br from-card to-green-500/5 p-4">
+              <PlacementActivity
+                instruction="Drag each destarched plant into its environment"
+                pieces={[
+                  { id: "plantA", label: "Plant A", Icon: Sprout, color: GREEN },
+                  { id: "plantB", label: "Plant B", Icon: Sprout, color: SLATE },
+                ]}
+                zones={[
+                  { id: "light", label: "Sunlight", sublabel: "bright light", Icon: Sun, accept: ["plantA"], tone: GREEN },
+                  { id: "dark", label: "Dark Chamber", sublabel: "no light", Icon: Moon, accept: ["plantB"], tone: SLATE },
+                ]}
+                onComplete={() => setSetupDone(true)}
+                doneMessage="Both plants placed — fair test ready!"
+              />
             </motion.div>
 
             <div className="space-y-4">
               <div>
                 <span className="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-2">
-                  Step 2 of 7
+                  Step 2 of 7 — Interactive
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-heading">Light vs. Dark Setup</h2>
               </div>
@@ -417,6 +447,11 @@ export default function PhotosynthesisExperiment() {
               </div>
             </div>
 
+            {timeIntensity === 0 && !timeRunning && (
+              <div className="flex justify-center -mb-2">
+                <GuidedArrow direction="down" label="Tap to run" color="#d97706" />
+              </div>
+            )}
             <div className="flex gap-3 justify-center">
               <Button onClick={startTimelapse} disabled={timeRunning || timeIntensity >= 1}
                 className="gap-2 bg-amber-600 hover:bg-amber-700 text-white min-w-[180px]">
@@ -455,19 +490,27 @@ export default function PhotosynthesisExperiment() {
         {/* ════════════ STEP 4: BOIL ════════════ */}
         {step === 4 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center w-full">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="rounded-3xl border-2 border-blue-500/25 bg-gradient-to-br from-card to-blue-500/5 p-4 flex items-center justify-center"
-              style={{ minHeight: 300 }}>
-              <div className="w-full max-w-sm">
-                <DualBoilSVG />
-              </div>
+              className="rounded-3xl border-2 border-blue-500/25 bg-gradient-to-br from-card to-blue-500/5 p-4">
+              <PlacementActivity
+                instruction="Drop both leaves into the boiling water"
+                pieces={[
+                  { id: "leafLightB", label: "Light Leaf", Icon: Leaf, color: GREEN },
+                  { id: "leafDarkB", label: "Dark Leaf", Icon: Leaf, color: SLATE },
+                ]}
+                zones={[
+                  { id: "beaker", label: "Boiling Water", sublabel: "2–3 minutes", Icon: Beaker, accept: ["leafLightB", "leafDarkB"], tone: BLUE },
+                ]}
+                onComplete={() => setBoilDone(true)}
+                doneMessage="Both leaves boiled — enzymes stopped!"
+              />
             </motion.div>
 
             <div className="space-y-4">
               <div>
                 <span className="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-700 mb-2">
-                  Step 4 of 7 — Starch Test Begins
+                  Step 4 of 7 — Interactive
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-heading">Boil Both Leaves in Water</h2>
               </div>
@@ -504,19 +547,27 @@ export default function PhotosynthesisExperiment() {
         {/* ════════════ STEP 5: ETHANOL ════════════ */}
         {step === 5 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center w-full">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="rounded-3xl border-2 border-green-500/25 bg-gradient-to-br from-card to-green-500/5 p-4 flex items-center justify-center"
-              style={{ minHeight: 300 }}>
-              <div className="w-full max-w-sm">
-                <DualEthanolSVG />
-              </div>
+              className="rounded-3xl border-2 border-green-500/25 bg-gradient-to-br from-card to-green-500/5 p-4">
+              <PlacementActivity
+                instruction="Place both leaves into the hot ethanol"
+                pieces={[
+                  { id: "leafLightE", label: "Light Leaf", Icon: Leaf, color: GREEN },
+                  { id: "leafDarkE", label: "Dark Leaf", Icon: Leaf, color: SLATE },
+                ]}
+                zones={[
+                  { id: "ethanol", label: "Hot Ethanol", sublabel: "dissolves chlorophyll", Icon: TestTube, accept: ["leafLightE", "leafDarkE"], tone: GREEN },
+                ]}
+                onComplete={() => setEthanolDone(true)}
+                doneMessage="Chlorophyll removed — leaves decolorised!"
+              />
             </motion.div>
 
             <div className="space-y-4">
               <div>
                 <span className="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-2">
-                  Step 5 of 7 — Decolorisation
+                  Step 5 of 7 — Interactive
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-heading">Ethanol — Remove Chlorophyll</h2>
               </div>
@@ -589,13 +640,19 @@ export default function PhotosynthesisExperiment() {
               </p>
 
               {!iodineRevealed ? (
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Button onClick={() => setIodineRevealed(true)}
-                    className="w-full gap-2 bg-amber-600 hover:bg-amber-700 text-white text-sm py-6 rounded-2xl shadow-lg">
-                    <FlaskConical className="w-5 h-5" />
-                    Apply Iodine to Both Leaves →
-                  </Button>
-                </motion.div>
+                <PlacementActivity
+                  instruction="Drag the iodine dropper onto each leaf"
+                  pieces={[
+                    { id: "dropLight", label: "Iodine", Icon: Droplet, color: "#7c3aed" },
+                    { id: "dropDark", label: "Iodine", Icon: Droplet, color: "#d97706" },
+                  ]}
+                  zones={[
+                    { id: "lightLeaf", label: "Light Leaf", sublabel: "from sunlight plant", Icon: Leaf, accept: ["dropLight"], tone: GREEN },
+                    { id: "darkLeaf", label: "Dark Leaf", sublabel: "from dark plant", Icon: Leaf, accept: ["dropDark"], tone: SLATE },
+                  ]}
+                  onComplete={() => setIodineRevealed(true)}
+                  doneMessage="Iodine applied — watch the reaction!"
+                />
               ) : (
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                   className="space-y-3">
